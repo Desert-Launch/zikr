@@ -29,11 +29,17 @@ import workmanager_apple
       Self.registerMapsSdk(with: registrar.messenger())
     }
 
+    // The URL a widget tap cold-launched the app with (see SceneDelegate).
+    if let registrar = registrar(forPlugin: "LaunchUrlChannel") {
+      Self.registerLaunchUrl(with: registrar.messenger())
+    }
+
     // Adhan alarm bridge (AlarmKit on iOS 26+, critical alerts below that).
     // Registered after GeneratedPluginRegistrant so it can't be clobbered by a
-    // plugin claiming the same channel name.
-    if let controller = window?.rootViewController as? FlutterViewController {
-      AdhanAlarmChannel.register(with: controller.binaryMessenger)
+    // plugin claiming the same channel name. Under scenes there is no window
+    // yet at this point, so it goes through a registrar like the channels above.
+    if let registrar = registrar(forPlugin: "AdhanAlarmChannel") {
+      AdhanAlarmChannel.register(with: registrar.messenger())
     }
 
     // Best-effort weekly adhan refresh. iOS decides when (or whether) this
@@ -69,6 +75,20 @@ import workmanager_apple
         provided = GMSServices.provideAPIKey(key)
       }
       result(provided)
+    }
+  }
+
+  /// `initialUrl` answers with the URL that cold-launched the app, which
+  /// home_widget can no longer see under scenes. Dart asks after runApp, long
+  /// after the scene has connected and recorded it.
+  private static func registerLaunchUrl(with messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "com.zikr.mapp/launch_url", binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "initialUrl" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      result(SceneDelegate.launchURL?.absoluteString)
     }
   }
 }

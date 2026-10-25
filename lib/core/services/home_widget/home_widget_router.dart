@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:home_widget/home_widget.dart';
@@ -21,6 +23,12 @@ class HomeWidgetRouter {
 
   static const String _tag = 'HomeWidgetRouter';
 
+  /// iOS only: the scene delegate's record of the URL that cold-launched the
+  /// app (see ios/Runner/SceneDelegate.swift).
+  static const MethodChannel _launchUrl = MethodChannel(
+    'com.zikr.mapp/launch_url',
+  );
+
   StreamSubscription<Uri?>? _clicks;
 
   /// Routes the launch that opened the app (if a widget did), then keeps
@@ -33,11 +41,28 @@ class HomeWidgetRouter {
           AppLogger.warning('Widget click stream error: $e', tag: _tag),
     );
     try {
-      _route(await HomeWidget.initiallyLaunchedFromHomeWidget());
+      _route(
+        await HomeWidget.initiallyLaunchedFromHomeWidget() ??
+            await _sceneLaunchUri(),
+      );
     } catch (e) {
       // No plugin on this platform/engine — nothing to route.
       AppLogger.debug('Widget launch check skipped: $e', tag: _tag);
     }
+  }
+
+  /// On iOS the UIScene life cycle keeps the launch URL from home_widget, so
+  /// [HomeWidget.initiallyLaunchedFromHomeWidget] is always null there; the
+  /// scene delegate holds it instead. Applies the plugin's own test: only a
+  /// URL carrying the `homeWidget` flag is a widget tap.
+  Future<Uri?> _sceneLaunchUri() async {
+    if (!Platform.isIOS) return null;
+    final url = await _launchUrl.invokeMethod<String>('initialUrl');
+    final uri = url == null ? null : Uri.tryParse(url);
+    if (uri == null || !uri.queryParameters.containsKey('homeWidget')) {
+      return null;
+    }
+    return uri;
   }
 
   Future<void> stop() async {

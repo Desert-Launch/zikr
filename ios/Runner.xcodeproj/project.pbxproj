@@ -16,6 +16,7 @@
 		249B5091CB6FCD763DC03455 /* PrayerLockScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D0A39353EC32D31191921F0 /* PrayerLockScreenView.swift */; };
 		6692252C32346425A9BBE4B9 /* PrayerWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CDB4052B330F9FE29CF0328 /* PrayerWidgetBundle.swift */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
+		5CE0DE1E0000000000000002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE0DE1E0000000000000001 /* SceneDelegate.swift */; };
 		76C0D917C67B51D17CA221A5 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AAD66BA6D5E8D474D93BB772 /* Pods_RunnerTests.framework */; };
 		804CC85E4AB86C447615FDE5 /* adhan_abdulbasit.caf in Resources */ = {isa = PBXBuildFile; fileRef = 9F319016576718D867BA3188 /* adhan_abdulbasit.caf */; };
 		8F4A3C0A642BE7824495DA32 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 42D7705E5981F121D755DE90 /* Assets.xcassets */; };
@@ -113,6 +114,7 @@
 		6E6D8C0BCC2FD9B93AB2E776 /* PrayerWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PrayerWidget.entitlements; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		5CE0DE1E0000000000000001 /* SceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
 		7CF5D7FF762910833CBCBEC2 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
@@ -313,6 +315,7 @@
 				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
+				5CE0DE1E0000000000000001 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				60511E544A7C0CFB3C389F05 /* Sounds */,
 				AD4A4E0100000007AD4A4E01 /* Adhan */,
@@ -627,6 +630,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
+				5CE0DE1E0000000000000002 /* SceneDelegate.swift in Sources */,
 				AD4A4E0100000002AD4A4E01 /* AdhanAlarmChannel.swift in Sources */,
 				AD4A4E010000000AAD4A4E01 /* AdhanAlarmRequest.swift in Sources */,
 				AD4A4E0100000004AD4A4E01 /* AdhanAlarmKit.swift in Sources */,
