@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
+import com.zikr.mapp.widget.PrayerWidgetProvider
 
 /**
  * Fired by [AdhanAlarmScheduler]'s exact alarm at a prayer time. Starts the
@@ -45,5 +46,15 @@ class AdhanAlarmReceiver : BroadcastReceiver() {
         // start (the "alarms & timers" exemption) on Android 12+.
         ContextCompat.startForegroundService(context, service)
         AdhanAlarmScheduler.cancel(context, id)
+
+        // An alarm clock lands on the salah even when Doze, a standby bucket or
+        // Samsung's sleeping apps hold the widget's own boundary alarm back, so
+        // it also moves the widget and the lock-screen countdown to the next
+        // prayer — otherwise that countdown runs on past zero.
+        try {
+            PrayerWidgetProvider.refreshAll(context)
+        } catch (_: Exception) {
+            // A redraw must never cost the adhan; the boundary alarm retries.
+        }
     }
 }

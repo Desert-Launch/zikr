@@ -19,6 +19,7 @@ import es.antonborri.home_widget.HomeWidgetProvider
  *  - the launcher's own `APPWIDGET_UPDATE` (add, resize, the 30-minute
  *    backstop, and the app's `HomeWidget.updateWidget` after a new snapshot);
  *  - [PrayerWidgetAlarms]' minute tick and prayer/midnight boundary;
+ *  - the adhan's alarm clock, which reaches us when the boundary is held back;
  *  - boot, package replacement, and a timezone or clock change.
  *
  * Every path ends in [refresh], which renders all instances, posts the

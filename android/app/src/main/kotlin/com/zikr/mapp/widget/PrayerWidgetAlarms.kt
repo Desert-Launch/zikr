@@ -9,26 +9,28 @@ import android.os.Build
 /**
  * The alarms that keep [PrayerWidgetProvider] moving between app runs.
  *
- * Two of them, both **non-wakeup** (`RTC`, never `RTC_WAKEUP`): a widget is
- * only ever looked at with the screen on, so there is nothing to gain from
- * waking a sleeping device to redraw it. A non-wakeup alarm that comes due
- * while the device sleeps is delivered the moment it wakes — before the
- * launcher has finished drawing — which is exactly when the redraw matters.
- * The same holds for the lock-screen notification: the wake that shows the
- * lock screen is the wake that delivers the alarm.
- *
  *  - **Boundary** — the next moment the layout changes on its own: the next
  *    salah (the featured prayer flips) or local midnight (the date row
  *    changes), whichever is sooner. Armed while a widget instance exists or
  *    the lock-screen notification ([PrayerLockNotification]) is on.
+ *    **Wakeup, allowed while idle**: the notification's countdown is a
+ *    chronometer that runs on past zero (`−36:46`) until this alarm re-posts
+ *    it, so it has to land on the salah. A non-wakeup alarm only waits for
+ *    the next wake, and Doze, a low standby bucket or Samsung's sleeping apps
+ *    can hold it well past that wake. It fires about six times a day, so
+ *    waking for it costs nothing measurable. Where even this one is held
+ *    back, the adhan's alarm clock redraws too (`AdhanAlarmReceiver`).
  *  - **Tick** — once a minute, aligned to the minute, while any widget
  *    instance exists: the countdown text and the progress bar. Re-armed from
  *    every render; cancelled in `onDisabled`. The notification never needs
- *    it — its countdown is a chronometer.
+ *    it — its countdown is a chronometer. **Non-wakeup** (`RTC`): a widget is
+ *    only ever looked at with the screen on, and a non-wakeup alarm that came
+ *    due during sleep is delivered as the device wakes, before the launcher
+ *    has finished drawing. Waking every minute would cost real battery.
  *
  * Both are exact when the exact-alarm grant is present — this app already
  * holds it for the adhan (`USE_EXACT_ALARM` on 13+, `SCHEDULE_EXACT_ALARM`
- * on 12) — and fall back to inexact windows otherwise. On Android 12+ an
+ * on 12) — and fall back to inexact alarms otherwise. On Android 12+ an
  * inexact window is stretched to ten minutes, so without the grant the
  * countdown can read up to ten minutes behind; the absolute time beside it
  * is always right, which is why it is the larger of the two.
@@ -44,7 +46,18 @@ object PrayerWidgetAlarms {
 
     /** Arms the boundary alarm at [atMillis] (a second past, so the salah is strictly in the past when we redraw). */
     fun armBoundary(context: Context, atMillis: Long) {
-        arm(context, pending(context, ACTION_BOUNDARY, REQUEST_BOUNDARY), atMillis + 1_000L)
+        val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val operation = pending(context, ACTION_BOUNDARY, REQUEST_BOUNDARY)
+        val triggerAt = atMillis + 1_000L
+        if (canScheduleExact(am)) {
+            try {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, operation)
+                return
+            } catch (_: SecurityException) {
+                // The grant was revoked between the check and the call.
+            }
+        }
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, operation)
     }
 
     /** Arms the next minute tick, a second past the minute so the countdown has already turned. */
