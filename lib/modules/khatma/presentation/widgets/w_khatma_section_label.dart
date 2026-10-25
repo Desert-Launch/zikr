@@ -5,10 +5,10 @@ import 'package:quran/core/theme/app_text_styles.dart';
 
 /// Shared section label used across the khatma screens (plans, tracker, wirds).
 ///
-/// The original screens rendered this slightly differently, so the layout is
-/// preserved via [padding] (call sites pass the exact directional padding they
-/// used) and [aligned] (the tracker screen wrapped the label in an
-/// [Align] instead of relying on [TextAlign.end]).
+/// Sits on the leading edge — right in Arabic, left in English — like the
+/// other settings section labels. [padding] lets a call site keep its own
+/// spacing; [aligned] wraps the label in an [Align] for parents that don't
+/// stretch their children (the tracker screen).
 class WKhatmaSectionLabel extends StatelessWidget {
   const WKhatmaSectionLabel(this.text, {super.key, this.padding, this.aligned = false});
 
@@ -18,16 +18,16 @@ class WKhatmaSectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectivePadding = padding ?? EdgeInsetsDirectional.only(end: 5.w, bottom: 6.h);
+    final effectivePadding = padding ?? EdgeInsetsDirectional.only(start: 5.w, bottom: 6.h);
     // Fixed size on tablet (14 + 4), in step with the other settings section
     // labels — `.sp` would inflate this to ~22 instead.
     final label = Text(
       text,
-      textAlign: aligned ? null : TextAlign.end,
+      textAlign: TextAlign.start,
       style: AppTextStyles.grey14W500.copyWith(fontSize: context.isTablet ? 18 : null),
     );
     final padded = Padding(padding: effectivePadding, child: label);
     if (!aligned) return padded;
-    return Align(alignment: AlignmentDirectional.centerEnd, child: padded);
+    return Align(alignment: AlignmentDirectional.centerStart, child: padded);
   }
 }

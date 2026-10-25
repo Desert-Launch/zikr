@@ -6,7 +6,6 @@ import 'package:quran/core/services/routes/routes_names.dart';
 import 'package:quran/core/theme/app_text_styles.dart';
 import 'package:quran/core/utils/helper/date_labels.dart';
 import 'package:quran/core/utils/helper/nav_helper.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 import 'package:quran/modules/prayer/presentation/cubits/s_prayer_times.dart';
 import 'package:quran/modules/prayer/presentation/widgets/w_prayer_outline_circle.dart';
 
@@ -52,10 +51,7 @@ class WPrayerHeader extends StatelessWidget {
                     IconButton(
                       onPressed: NavHelper.back,
                       visualDensity: VisualDensity.compact,
-                      icon: const WLocalizeRotation(
-                        reverse: true,
-                        child: Icon(Icons.arrow_back_rounded, color: Colors.white),
-                      ),
+                      icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
                     ),
                     SizedBox(width: 6.w),
                     Column(

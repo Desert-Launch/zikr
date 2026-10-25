@@ -10,4 +10,4 @@ Tasks: find hardcoded user-facing strings (grep for `Text('` with literals); rep
 
 The translation getter is `.tr()` (from `localize_and_translate`) — never `.translated`. Never translate Quran scripture or ayah glyphs; they stay Arabic regardless of UI locale.
 
-Enforce directional layout: `EdgeInsetsDirectional`, `AlignmentDirectional`, `start`/`end`, `TextAlign.start`; mirror directional icons (reuse helpers like `w_localize_rotation.dart`). Verify each touched screen renders correctly in AR (RTL, the default) and EN (LTR); fix overflow/mirroring.
+Enforce directional layout: `EdgeInsetsDirectional`, `AlignmentDirectional`, `start`/`end`, `TextAlign.start`; use LTR-meaning Material icons for direction (`arrow_back_rounded`, `chevron_right_rounded`) — they auto-flip in RTL, so never mirror them again; only custom SVG glyphs need manual mirroring. Verify each touched screen renders correctly in AR (RTL, the default) and EN (LTR); fix overflow/mirroring.

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 
 /// Call-to-action "start a new khatma" card on the empty screen.
 class WKhatmaStartCard extends StatelessWidget {
@@ -36,7 +35,11 @@ class WKhatmaStartCard extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(20.r),
               ),
-              child: WLocalizeRotation(child: const Icon(Icons.arrow_forward_rounded, color: Colors.white)),
+              // Points right in both languages, like the home Daily Wird tile.
+              child: const Directionality(
+                textDirection: TextDirection.ltr,
+                child: Icon(Icons.arrow_forward_rounded, color: Colors.white),
+              ),
             ),
             SizedBox(width: 12.w),
 

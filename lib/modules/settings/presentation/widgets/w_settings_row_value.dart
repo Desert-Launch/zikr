@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:quran/core/extension/build_context.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 
 class WSettingsRowValue extends StatelessWidget {
   const WSettingsRowValue({required this.value, required this.showChevron, super.key});
@@ -36,9 +35,7 @@ class WSettingsRowValue extends StatelessWidget {
           ),
         ],
         if (showChevron)
-          WLocalizeRotation(
-            child: Icon(Icons.chevron_left_rounded, color: const Color(0xFF6F6F6F), size: isTab ? 25 : 21.r),
-          ),
+          Icon(Icons.chevron_right_rounded, color: const Color(0xFF6F6F6F), size: isTab ? 25 : 21.r),
       ],
     );
   }

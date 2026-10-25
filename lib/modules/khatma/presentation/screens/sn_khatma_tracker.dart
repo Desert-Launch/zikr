@@ -73,16 +73,13 @@ class SNKhatmaTracker extends StatelessWidget {
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28.r)),
                           ),
                           onPressed: () => _complete(context, cubit, state),
-                          child: Directionality(
-                            textDirection: TextDirection.rtl,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(Icons.check_circle_outline_rounded, size: 24.r),
-                                SizedBox(width: 12.w),
-                                Text('khatma_complete_wird'.tr(), style: AppTextStyles.white16W500),
-                              ],
-                            ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.check_circle_outline_rounded, size: 24.r),
+                              SizedBox(width: 12.w),
+                              Text('khatma_complete_wird'.tr(), style: AppTextStyles.white16W500),
+                            ],
                           ),
                         ),
                       ),

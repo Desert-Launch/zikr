@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/modules/khatma/data/models/m_khatma_metadata.dart';
@@ -34,9 +33,7 @@ class WKhatmaWirdContent extends StatelessWidget {
             ],
           ),
         ),
-        const WLocalizeRotation(
-          child: Icon(Icons.chevron_left_rounded, size: 18),
-        ),
+        const Icon(Icons.chevron_right_rounded, size: 18),
       ],
     );
   }

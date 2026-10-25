@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/theme/app_text_styles.dart';
 import 'package:quran/core/theme/brand_colors.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 import 'package:quran/modules/quran/domain/entities/e_quran_font_mode.dart';
 import 'package:quran/modules/quran/presentation/cubits/cb_reader_settings.dart';
 import 'package:quran/modules/quran/presentation/cubits/s_reader_settings.dart';
@@ -62,9 +61,7 @@ class WFontModePicker extends StatelessWidget {
                               style: AppTextStyles.ink14W500,
                             ),
                           ),
-                          WLocalizeRotation(
-                            child: Icon(Icons.chevron_left_rounded, color: brand.muted, size: 22.r),
-                          ),
+                          Icon(Icons.chevron_right_rounded, color: brand.muted, size: 22.r),
                         ],
                       ),
                     ),

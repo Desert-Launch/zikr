@@ -30,8 +30,8 @@ The translation getter in this app is **`.tr()`** (not `.translated`). Never har
 ## RTL correctness
 - Use **logical** insets: `EdgeInsetsDirectional.only(start:, end:)` — not `left/right`.
 - Use `AlignmentDirectional`, `start`/`end`, `TextAlign.start`.
-- Direction-implying icons (back arrows, chevrons) must mirror — flip via directional awareness or `Transform` / `Directionality`.
-- Some shared helpers exist for this (e.g. `w_localize_rotation.dart`) — reuse before reinventing.
+- Direction-implying Material icons (`arrow_back`, `arrow_forward`, `chevron_left/right`, `arrow_*_ios`) are `matchTextDirection` — `Icon` already flips them in RTL. Pick the LTR meaning (`arrow_back_rounded` for back, `chevron_right_rounded` for drill-in) and do NOT mirror them again; a manual `Transform` double-flips them in one of the two languages.
+- Only custom glyphs (SVG assets, non-Material icon fonts) need manual mirroring.
 - Test EVERY screen in both languages; fix overflow + mirroring. Arabic is the default.
 
 ## Quran/Arabic numerals & script

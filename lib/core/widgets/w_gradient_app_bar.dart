@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:quran/core/theme/app_colors.dart';
 import 'package:quran/core/theme/app_text_styles.dart';
 import 'package:quran/core/utils/helper/nav_helper.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 
 /// Shared green-gradient header used across the app.
 ///
@@ -81,12 +80,9 @@ class WGradientAppBar extends StatelessWidget implements PreferredSizeWidget {
                     if (showBack)
                       IconButton(
                         onPressed: onBack ?? NavHelper.back,
-                        // The glyph itself has to be mirrored: Flutter icons
-                        // don't flip with the layout direction.
-                        icon: WLocalizeRotation(
-                          reverse: true,
-                          child: Icon(backIcon, color: Colors.white),
-                        ),
+                        // Material's directional icons (arrow_back & co.) are
+                        // `matchTextDirection`, so they already flip in RTL.
+                        icon: Icon(backIcon, color: Colors.white),
                       )
                     else
                       SizedBox(width: 48.w),

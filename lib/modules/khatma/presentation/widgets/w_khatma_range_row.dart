@@ -5,7 +5,6 @@ import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/services/routes/routes_names.dart';
 import 'package:quran/core/theme/app_colors.dart';
 import 'package:quran/core/theme/app_text_styles.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 import 'package:quran/modules/khatma/data/models/m_khatma_metadata.dart';
 import 'package:quran/modules/quran/domain/entities/param_ayah_range.dart';
 import 'package:quran/modules/quran/domain/entities/param_ayah_ref.dart';
@@ -99,12 +98,10 @@ class WKhatmaRangeRow extends StatelessWidget {
               ),
             ),
             SizedBox(width: 20.w),
-            WLocalizeRotation(
-              child: Icon(
-                Icons.chevron_left_rounded,
-                size: 30.r,
-                color: const Color(0xFF6B6B6B),
-              ),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 30.r,
+              color: const Color(0xFF6B6B6B),
             ),
           ],
         ),

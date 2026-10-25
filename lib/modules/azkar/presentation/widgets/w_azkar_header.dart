@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/extension/build_context.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 import 'package:quran/modules/azkar/presentation/widgets/w_azkar_outline_circle.dart';
 import 'package:quran/modules/azkar/presentation/widgets/w_azkar_stat_card.dart';
 
@@ -66,10 +65,7 @@ class WAzkarHeader extends StatelessWidget {
                     children: [
                       IconButton(
                         onPressed: onBack,
-                        icon: const WLocalizeRotation(
-                          reverse: true,
-                          child: Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        ),
+                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
                       ),
                       SizedBox(width: 8.w),
                       Expanded(

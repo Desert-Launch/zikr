@@ -27,12 +27,12 @@ class WOnboardingNextButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.chevron_left_rounded, color: Colors.white, size: 20.r),
-              SizedBox(width: 6.w),
               Text(
                 label,
                 style: TextStyle(color: Colors.white, fontSize: 14.sp, fontWeight: FontWeight.w700),
               ),
+              SizedBox(width: 6.w),
+              Icon(Icons.chevron_right_rounded, color: Colors.white, size: 20.r),
             ],
           ),
         ),

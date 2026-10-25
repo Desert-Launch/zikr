@@ -7,7 +7,6 @@ import 'package:quran/core/services/routes/routes_names.dart';
 import 'package:quran/core/theme/app_text_styles.dart';
 import 'package:quran/core/theme/brand_colors.dart';
 import 'package:quran/core/widgets/w_gradient_app_bar.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 import 'package:quran/core/widgets/w_shared_scaffold.dart';
 import 'package:quran/modules/quran/presentation/widgets/w_font_mode_picker.dart';
 import 'package:quran/modules/quran/presentation/widgets/w_keep_screen_on_switch.dart';
@@ -163,12 +162,10 @@ class _SettingsTile extends StatelessWidget {
                   ],
                 ),
               ),
-              WLocalizeRotation(
-                child: Icon(
-                  Icons.chevron_left_rounded,
-                  color: brand.muted,
-                  size: 24.r,
-                ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: brand.muted,
+                size: 24.r,
               ),
             ],
           ),

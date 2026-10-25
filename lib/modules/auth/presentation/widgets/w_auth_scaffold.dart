@@ -113,7 +113,7 @@ class _BackButton extends StatelessWidget {
         onTap: Modular.to.pop,
         child: Padding(
           padding: EdgeInsets.all(8.r),
-          child: Icon(Icons.arrow_forward_rounded, color: color, size: 22.r),
+          child: Icon(Icons.arrow_back_rounded, color: color, size: 22.r),
         ),
       ),
     );

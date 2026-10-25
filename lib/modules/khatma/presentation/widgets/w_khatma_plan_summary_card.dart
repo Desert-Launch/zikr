@@ -32,11 +32,11 @@ class WKhatmaPlanSummaryCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.chevron_left_rounded, size: 30.r, color: const Color(0xFF6B6B6B)),
-            SizedBox(width: 2.w),
-            Text('${state.wirds.length}', style: AppTextStyles.grey18W400),
+            Text('khatma_all_wirds'.translated, style: AppTextStyles.ink20W400),
             const Spacer(),
-            Text('khatma_all_wirds'.translated, textAlign: TextAlign.end, style: AppTextStyles.ink20W400),
+            Text('${state.wirds.length}', style: AppTextStyles.grey18W400),
+            SizedBox(width: 2.w),
+            Icon(Icons.chevron_right_rounded, size: 30.r, color: const Color(0xFF6B6B6B)),
           ],
         ),
       ),

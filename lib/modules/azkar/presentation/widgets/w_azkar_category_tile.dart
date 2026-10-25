@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/theme/app_text_styles.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 
 /// A white row tile in the "other azkar" browser: category title, item count
 /// and a favorite toggle that pins the category to the top of the list.
@@ -78,13 +77,10 @@ class WAzkarCategoryTile extends StatelessWidget {
                   color: favorite ? Colors.red : Colors.grey[500],
                 ),
               ),
-            // Points toward the destination in whichever direction that is.
-            WLocalizeRotation(
-              child: Icon(
-                Icons.chevron_left_rounded,
-                color: Colors.grey[400],
-                size: 20.r,
-              ),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: Colors.grey[400],
+              size: 20.r,
             ),
           ],
         ),

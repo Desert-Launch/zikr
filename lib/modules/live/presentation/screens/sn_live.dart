@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/utils/helper/orientation_helper.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 import 'package:quran/core/widgets/w_shared_scaffold.dart';
 import 'package:quran/modules/live/domain/entities/e_live_channel.dart';
 import 'package:quran/modules/live/presentation/cubits/cb_live.dart';
@@ -352,13 +351,10 @@ class _Header extends StatelessWidget {
           children: [
             IconButton(
               onPressed: Modular.to.pop,
-              icon: const WLocalizeRotation(
-                reverse: true,
-                child: Icon(
-                  Icons.arrow_back_rounded,
-                  color: Colors.white,
-                  size: 24,
-                ),
+              icon: const Icon(
+                Icons.arrow_back_rounded,
+                color: Colors.white,
+                size: 24,
               ),
             ),
             Expanded(

@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/extension/build_context.dart';
 import 'package:quran/core/theme/app_text_styles.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 
 /// A colored category tile in the azkar home grid. Shows an emoji, the category
 /// title and an item count (or a "browse" hint when [count] is negative).
@@ -82,9 +81,7 @@ class WAzkarCategoryCard extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 4.w),
-                    WLocalizeRotation(
-                      child: Icon(Icons.chevron_left_rounded, color: Colors.white.withValues(alpha: 0.72), size: 18.r),
-                    ),
+                    Icon(Icons.chevron_right_rounded, color: Colors.white.withValues(alpha: 0.72), size: 18.r),
                   ],
                 ),
               ),

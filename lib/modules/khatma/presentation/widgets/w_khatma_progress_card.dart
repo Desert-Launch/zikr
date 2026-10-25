@@ -76,14 +76,12 @@ class WKhatmaProgressCard extends StatelessWidget {
           SizedBox(height: 26.h),
           ClipRRect(
             borderRadius: BorderRadius.circular(8.r),
-            child: Directionality(
-              textDirection: TextDirection.rtl,
-              child: LinearProgressIndicator(
-                value: state.progress,
-                minHeight: 7.h,
-                backgroundColor: const Color(0xFFE7E4DF),
-                color: green,
-              ),
+            // Fills from the leading edge: right in Arabic, left in English.
+            child: LinearProgressIndicator(
+              value: state.progress,
+              minHeight: 7.h,
+              backgroundColor: const Color(0xFFE7E4DF),
+              color: green,
             ),
           ),
         ],
