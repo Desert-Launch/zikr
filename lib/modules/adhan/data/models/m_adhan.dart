@@ -59,6 +59,13 @@ class MAdhan extends Equatable {
   final String nameEn;
   final String muezzinAr;
   final String muezzinEn;
+
+  /// The voice's name in [languageCode] — Arabic for `ar`, English otherwise,
+  /// falling back to Arabic when the catalog has no English name.
+  String nameFor(String languageCode) => languageCode == 'ar' || nameEn.isEmpty ? nameAr : nameEn;
+
+  /// [muezzinAr] / [muezzinEn], chosen like [nameFor].
+  String muezzinFor(String languageCode) => languageCode == 'ar' || muezzinEn.isEmpty ? muezzinAr : muezzinEn;
   final String style;
   final String asset;
   final bool isFajrDefault;

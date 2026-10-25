@@ -66,8 +66,7 @@ Color bookmarkHighlightFromHex(String? hex) => bookmarkColorFromHex(hex).withVal
 String bookmarkSavedDay(DateTime savedAt) => DateLabels.relativeDay(savedAt.toLocal());
 
 /// The time a bookmark was saved: `05:43 م` / `05:43 PM`.
-String bookmarkSavedTime(DateTime savedAt) =>
-    TimeFormat.hm12(savedAt.toLocal(), arabicMarker: LocalizeAndTranslate.getLanguageCode() == 'ar');
+String bookmarkSavedTime(DateTime savedAt) => TimeFormat.hm12(savedAt.toLocal());
 
 /// What the user chose in the bookmark colour sheet.
 class BookmarkPickerChoice {

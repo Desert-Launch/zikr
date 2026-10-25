@@ -8,6 +8,7 @@ import 'package:quran/core/theme/brand_colors.dart';
 import 'package:quran/core/widgets/w_gradient_app_bar.dart';
 import 'package:quran/core/widgets/w_shared_scaffold.dart';
 import 'package:quran/modules/tasbih/data/sources/local/box_tasbih_history.dart';
+import 'package:quran/modules/tasbih/domain/entities/e_tasbih_phrase.dart';
 
 class SNTasbihHistory extends StatelessWidget {
   const SNTasbihHistory({super.key});
@@ -116,7 +117,7 @@ class SNTasbihHistory extends StatelessWidget {
                           final h = list[i];
                           return ListTile(
                             title: Text(
-                              h.zekrAr,
+                              ETasbihPhrase.of(h.zekrAr)?.labelKey.tr() ?? h.zekrAr,
                               style: GoogleFonts.amiri(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w600,

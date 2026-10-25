@@ -4,6 +4,7 @@ import 'package:audio_session/audio_session.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/services/logging/app_logger.dart';
 import 'package:quran/core/services/media/audio_focus.dart';
 import 'package:quran/core/services/media/media_artwork.dart';
@@ -109,6 +110,7 @@ class CBRadioPlayer extends Cubit<SRadioPlayer> {
   }
 
   Future<void> play(MRadioStation station) async {
+    final isArabic = LocalizeAndTranslate.getLanguageCode() == 'ar';
     emit(state.copyWith(
       current: station,
       status: RadioPlayerStatus.loading,
@@ -123,9 +125,9 @@ class CBRadioPlayer extends Cubit<SRadioPlayer> {
           Uri.parse(station.url),
           tag: MediaItem(
             id: station.id,
-            album: 'إذاعة القرآن الكريم',
-            title: station.name,
-            artist: station.country ?? '',
+            album: 'radio_title'.tr(),
+            title: station.displayName(isArabic: isArabic),
+            artist: station.displayCountry(isArabic: isArabic) ?? '',
             artUri: MediaArtwork.uri,
           ),
         ),

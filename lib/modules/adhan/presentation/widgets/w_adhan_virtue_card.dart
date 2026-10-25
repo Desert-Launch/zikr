@@ -45,7 +45,7 @@ class WAdhanVirtueCard extends StatelessWidget {
             ),
           ),
           Text(
-            '[فاطر: 29]',
+            'common_ref_fatir_29'.tr(),
             style: GoogleFonts.cairo(fontSize: 10.sp, color: const Color(0xFF8C7A55)),
           ),
         ],

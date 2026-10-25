@@ -202,7 +202,7 @@ class _NowPlayingCardState extends State<_NowPlayingCard> {
     res.fold(
       (_) {},
       (s) =>
-          setState(() => _surahName = s.arabic.isNotEmpty ? s.arabic : s.name),
+          setState(() => _surahName = s.nameFor(LocalizeAndTranslate.getLanguageCode())),
     );
   }
 
@@ -262,7 +262,12 @@ class _NowPlayingCardState extends State<_NowPlayingCard> {
                 ),
                 SizedBox(height: 3.h),
                 Text(
-                  'الآية ${_arabicDigits(widget.ref.ayah)}',
+                  'quran_ayah_n'.tr().replaceFirst(
+                    '{{n}}',
+                    LocalizeAndTranslate.getLanguageCode() == 'ar'
+                        ? _arabicDigits(widget.ref.ayah)
+                        : '${widget.ref.ayah}',
+                  ),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.75),
                     fontSize: 12.sp,
@@ -560,7 +565,7 @@ class _ReciterChipState extends State<_ReciterChip> {
         var name = '';
         for (final r in state.all) {
           if (r.id == state.activeId) {
-            name = r.arabic.isNotEmpty ? r.arabic : r.name;
+            name = r.nameFor(LocalizeAndTranslate.getLanguageCode());
             break;
           }
         }

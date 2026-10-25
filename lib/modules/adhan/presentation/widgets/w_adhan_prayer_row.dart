@@ -5,7 +5,6 @@ import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/extension/build_context.dart';
 import 'package:quran/core/services/routes/routes_names.dart';
 import 'package:quran/core/theme/app_text_styles.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 import 'package:quran/modules/adhan/presentation/cubits/cb_adhan_settings.dart';
 import 'package:quran/modules/prayer/data/models/m_prayer_settings.dart';
 import 'package:quran/modules/adhan/presentation/cubits/s_adhan_settings.dart';
@@ -51,7 +50,7 @@ class WAdhanPrayerRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final voice = state.voiceNamePerPrayer[prayerKey];
+    final voice = state.voicePerPrayer[prayerKey]?.nameFor(LocalizeAndTranslate.getLanguageCode());
     // See WAdhanSettingRow — fixed logical sizes on tablet, where `.h`/`.w`
     // over-scale against the 780x844 design size.
     final isTab = context.isTablet;
@@ -98,9 +97,7 @@ class WAdhanPrayerRow extends StatelessWidget {
               // place.
               if (!isSunrise) ...[
                 SizedBox(width: 4.w),
-                WLocalizeRotation(
-                  child: Icon(Icons.chevron_left_rounded, color: const Color(0xFF777777), size: 21.r),
-                ),
+                Icon(Icons.chevron_right_rounded, color: const Color(0xFF777777), size: 21.r),
               ],
             ],
           ),

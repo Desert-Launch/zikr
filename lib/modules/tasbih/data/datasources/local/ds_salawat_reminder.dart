@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/data/sources/local/box_app_settings.dart';
 import 'package:quran/core/services/logging/app_logger.dart';
 import 'package:quran/core/services/notifications/notification_channels.dart';
@@ -202,7 +203,7 @@ class DSSalawatReminder {
       id: id,
       hour: hour,
       minute: minute,
-      title: 'الصلاة على النبي ﷺ',
+      title: 'salawat_notif_title'.tr(),
       body: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',
       channel: throughSilent
           ? AppNotificationChannels.salawatSilent

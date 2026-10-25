@@ -35,6 +35,7 @@ class WReciterTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = LocalizeAndTranslate.getLanguageCode();
     return Card(
       margin: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
       elevation: 1,
@@ -77,8 +78,9 @@ class WReciterTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      reciter.arabic.isEmpty ? reciter.name : reciter.arabic,
-                      style: GoogleFonts.amiri(
+                      reciter.nameFor(lang),
+                      // Amiri suits the Arabic names; Latin ones use the UI font.
+                      style: (lang == 'ar' ? GoogleFonts.amiri : GoogleFonts.cairo)(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
                         color: context.brand.onSurface,

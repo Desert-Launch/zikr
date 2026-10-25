@@ -122,7 +122,7 @@ class CBReciter extends Cubit<SReciter> {
           tag: MediaItem(
             id: 'reciter_preview_${reciter.id}',
             album: 'reciter_picker_preview'.tr(),
-            title: reciter.arabic.isNotEmpty ? reciter.arabic : reciter.name,
+            title: reciter.nameFor(LocalizeAndTranslate.getLanguageCode()),
             artUri: MediaArtwork.uri,
           ),
         ),

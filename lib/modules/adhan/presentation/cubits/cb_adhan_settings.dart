@@ -71,7 +71,7 @@ class CBAdhanSettings extends Cubit<SAdhanSettings> {
     final s = _adhanSettings.current();
     final p = _prayerSettings.current();
     final hasPerm = await _notifications.hasPermission();
-    final voiceName = await _selectedVoiceName();
+    final selectedVoice = await _selectedVoice();
     final voices = await _prayerVoices(p.adhanIdPerPrayer ?? const {});
     final pendingId = await _pendingDefaultDownloadId();
     final showBattery = await _shouldShowBatteryNote();
@@ -91,11 +91,11 @@ class CBAdhanSettings extends Cubit<SAdhanSettings> {
         adhanVolume: s.adhanVolume,
         duaAfterAdhan: s.duaAfterAdhan,
         preNotifyMinutesPerPrayer: _readPreNotify(p, s),
-        selectedVoiceNameAr: voiceName,
+        selectedVoice: selectedVoice,
         voiceIdPerPrayer: Map<String, String>.of(
           p.adhanIdPerPrayer ?? const {},
         ),
-        voiceNamePerPrayer: voices,
+        voicePerPrayer: voices,
         hasPermission: hasPerm,
         needsDefaultDownload: pendingId != null,
         pendingDownloadVoiceId: pendingId,
@@ -151,22 +151,21 @@ class CBAdhanSettings extends Cubit<SAdhanSettings> {
     );
   }
 
-  Future<Map<String, String>> _prayerVoices(Map<String, String> ids) async {
-    final fallback = await _selectedVoiceName();
-    final names = <String, String>{};
+  Future<Map<String, MAdhan>> _prayerVoices(Map<String, String> ids) async {
+    final fallback = await _selectedVoice();
+    final voices = <String, MAdhan>{};
     for (final key in const ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
       final id = ids[key];
-      final voice = id == null ? null : await _local.byId(id);
-      names[key] = voice?.nameAr ?? fallback;
+      final voice = (id == null ? null : await _local.byId(id)) ?? fallback;
+      if (voice != null) voices[key] = voice;
     }
-    return names;
+    return voices;
   }
 
-  Future<String> _selectedVoiceName() async {
+  Future<MAdhan?> _selectedVoice() async {
     final id = _adhanPrefs.current().defaultAdhanId;
-    if (id == null) return '';
-    final voice = await _local.byId(id);
-    return voice?.nameAr ?? '';
+    if (id == null) return null;
+    return _local.byId(id);
   }
 
   Future<void> setEnabled(bool value) async {
@@ -215,10 +214,10 @@ class CBAdhanSettings extends Cubit<SAdhanSettings> {
     prayer.adhanIdPerPrayer = ids;
     await _prayerSettings.save(prayer);
 
-    final voice = await _local.byId(adhanId);
-    final names = Map<String, String>.of(state.voiceNamePerPrayer);
-    names[prayerKey] = voice?.nameAr ?? state.selectedVoiceNameAr;
-    emit(state.copyWith(voiceIdPerPrayer: ids, voiceNamePerPrayer: names));
+    final voice = await _local.byId(adhanId) ?? state.selectedVoice;
+    final voices = Map<String, MAdhan>.of(state.voicePerPrayer);
+    if (voice != null) voices[prayerKey] = voice;
+    emit(state.copyWith(voiceIdPerPrayer: ids, voicePerPrayer: voices));
     _scheduleSoon();
   }
 
@@ -476,15 +475,15 @@ class CBAdhanSettings extends Cubit<SAdhanSettings> {
 
   /// Re-reads the selected voice (called when returning from the picker).
   Future<void> refreshVoice() async {
-    final selected = await _selectedVoiceName();
+    final selected = await _selectedVoice();
     final prayer = _prayerSettings.current();
     emit(
       state.copyWith(
-        selectedVoiceNameAr: selected,
+        selectedVoice: selected,
         voiceIdPerPrayer: Map<String, String>.of(
           prayer.adhanIdPerPrayer ?? const {},
         ),
-        voiceNamePerPrayer: await _prayerVoices(
+        voicePerPrayer: await _prayerVoices(
           prayer.adhanIdPerPrayer ?? const {},
         ),
       ),

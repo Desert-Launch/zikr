@@ -48,6 +48,9 @@ class MReciter extends Equatable {
   final int estimatedSizeMb;
   final bool isDefault;
 
+  /// [arabic] for `ar` (when the catalog has it), the English [name] otherwise.
+  String nameFor(String languageCode) => languageCode == 'ar' && arabic.isNotEmpty ? arabic : name;
+
   @override
   List<Object?> get props => [id];
 }

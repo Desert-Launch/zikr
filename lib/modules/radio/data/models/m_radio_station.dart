@@ -14,6 +14,7 @@ class MRadioStation extends Equatable {
     required this.url,
     this.nameEn,
     this.country,
+    this.countryEn,
     this.flag,
     this.frequency,
     this.isNational = false,
@@ -40,8 +41,11 @@ class MRadioStation extends Equatable {
   /// Direct stream URL (icecast/mp3 or HLS `.m3u8` — both play via just_audio).
   final String url;
 
-  /// Localised country label, e.g. "مصر" / "Egypt" (national broadcasts only).
+  /// Arabic country label, e.g. "مصر" (national broadcasts only).
   final String? country;
+
+  /// English country label, e.g. "Egypt" (national broadcasts only).
+  final String? countryEn;
 
   /// Country flag emoji, e.g. "🇪🇬" (national broadcasts only).
   final String? flag;
@@ -59,6 +63,13 @@ class MRadioStation extends Equatable {
     return (nameEn != null && nameEn!.isNotEmpty) ? nameEn! : name;
   }
 
+  /// Locale-aware country label, chosen like [displayName]; null when the
+  /// station has none.
+  String? displayCountry({required bool isArabic}) {
+    if (isArabic) return country;
+    return (countryEn != null && countryEn!.isNotEmpty) ? countryEn : country;
+  }
+
   @override
-  List<Object?> get props => [id, name, nameEn, url, country, flag, frequency, isNational];
+  List<Object?> get props => [id, name, nameEn, url, country, countryEn, flag, frequency, isNational];
 }

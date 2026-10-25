@@ -118,7 +118,7 @@ class _WPlayerRangeFormState extends State<WPlayerRangeForm> {
               DropdownMenuItem(
                 value: s.number,
                 child: Text(
-                  '${s.number}. ${s.arabic.isNotEmpty ? s.arabic : s.name}',
+                  '${s.number}. ${s.nameFor(LocalizeAndTranslate.getLanguageCode())}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

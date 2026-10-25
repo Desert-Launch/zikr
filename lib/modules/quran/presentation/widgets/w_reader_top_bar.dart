@@ -147,7 +147,7 @@ class _Bar extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'الجزء ${vm.juz}  •  صفحة ${vm.page}',
+                          'quran_juz_page'.tr().replaceFirst('{{juz}}', '${vm.juz}').replaceFirst('{{page}}', '${vm.page}'),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 10.sp,

@@ -39,6 +39,9 @@ class MSurah extends Equatable {
   final int juzStart;
   final int revelationOrder;
 
+  /// [arabic] for `ar` (when present), the transliterated [name] otherwise.
+  String nameFor(String languageCode) => languageCode == 'ar' && arabic.isNotEmpty ? arabic : name;
+
   bool get isMakki => revelationPlace == 'Mecca';
   bool get isMadani => revelationPlace == 'Madina';
 

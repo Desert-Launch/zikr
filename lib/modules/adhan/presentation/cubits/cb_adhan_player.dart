@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/services/logging/app_logger.dart';
 import 'package:quran/core/services/media/audio_focus.dart';
 import 'package:quran/core/services/media/media_artwork.dart';
@@ -140,9 +141,9 @@ class CBAdhanPlayer extends Cubit<SAdhanPlayer> {
       // must carry a MediaItem tag (used for the lock-screen / notification).
       final tag = MediaItem(
         id: adhan.id,
-        album: 'الأذان',
-        title: adhan.nameAr,
-        artist: adhan.muezzinAr,
+        album: 'adhan_media_album'.tr(),
+        title: adhan.nameFor(LocalizeAndTranslate.getLanguageCode()),
+        artist: adhan.muezzinFor(LocalizeAndTranslate.getLanguageCode()),
         artUri: MediaArtwork.uri,
       );
       // At Fajr this is the Fajr recording of the same voice — the take with

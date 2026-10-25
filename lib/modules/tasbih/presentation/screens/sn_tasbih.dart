@@ -6,6 +6,7 @@ import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/services/routes/routes_names.dart';
 import 'package:quran/core/widgets/w_gradient_app_bar.dart';
 import 'package:quran/core/widgets/w_shared_scaffold.dart';
+import 'package:quran/modules/tasbih/domain/entities/e_tasbih_phrase.dart';
 import 'package:quran/modules/tasbih/presentation/cubits/cb_tasbih.dart';
 import 'package:quran/modules/tasbih/presentation/cubits/s_tasbih.dart';
 import 'package:quran/modules/tasbih/presentation/widgets/w_tasbih_counter_card.dart';
@@ -19,16 +20,6 @@ class SNTasbih extends StatelessWidget {
   static const _green = Color(0xFF007A58);
   static const _gold = Color(0xFFD6A72C);
   static const _canvas = Color(0xFFF8F7F4);
-
-  static const _phrases = [
-    'سُبْحَانَ اللَّهِ',
-    'الْحَمْدُ لِلَّهِ',
-    'لَا إِلَهَ إِلَّا اللَّهُ',
-    'اللَّهُ أَكْبَرُ',
-    'أَسْتَغْفِرُ اللَّهَ',
-    'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
-    'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +51,7 @@ class SNTasbih extends StatelessWidget {
                   children: [
                     WTasbihPhraseSelector(
                       selected: state.zekrAr,
-                      phrases: _phrases,
+                      phrases: ETasbihPhrase.all,
                       green: _green,
                       onChanged: cubit.setZekr,
                     ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/modules/adhan/data/models/m_adhan.dart';
 import 'package:quran/modules/adhan/presentation/widgets/w_adhan_icon_circle.dart';
 
@@ -73,7 +74,7 @@ class WAdhanAudioRow extends StatelessWidget {
               SizedBox(width: 13.w),
               Expanded(
                 child: Text(
-                  adhan.nameAr,
+                  adhan.nameFor(LocalizeAndTranslate.getLanguageCode()),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.cairo(

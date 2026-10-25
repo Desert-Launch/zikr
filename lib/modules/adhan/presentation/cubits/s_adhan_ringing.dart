@@ -4,7 +4,7 @@ import 'package:equatable/equatable.dart';
 class SAdhanRinging extends Equatable {
   const SAdhanRinging({
     this.prayerKey = 'fajr',
-    this.voiceNameAr = '',
+    this.voiceName = '',
     this.playing = false,
     this.stopped = false,
     this.startedAt,
@@ -14,7 +14,7 @@ class SAdhanRinging extends Equatable {
   final String prayerKey;
 
   /// Reciter name for the currently playing adhan; empty until resolved.
-  final String voiceNameAr;
+  final String voiceName;
 
   /// True while the adhan audio is actually playing.
   final bool playing;
@@ -29,14 +29,14 @@ class SAdhanRinging extends Equatable {
 
   SAdhanRinging copyWith({
     String? prayerKey,
-    String? voiceNameAr,
+    String? voiceName,
     bool? playing,
     bool? stopped,
     DateTime? startedAt,
   }) {
     return SAdhanRinging(
       prayerKey: prayerKey ?? this.prayerKey,
-      voiceNameAr: voiceNameAr ?? this.voiceNameAr,
+      voiceName: voiceName ?? this.voiceName,
       playing: playing ?? this.playing,
       stopped: stopped ?? this.stopped,
       startedAt: startedAt ?? this.startedAt,
@@ -46,7 +46,7 @@ class SAdhanRinging extends Equatable {
   @override
   List<Object?> get props => [
     prayerKey,
-    voiceNameAr,
+    voiceName,
     playing,
     stopped,
     startedAt,

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/theme/app_colors.dart';
 import 'package:quran/core/theme/app_text_styles.dart';
+import 'package:quran/modules/tasbih/domain/entities/e_tasbih_phrase.dart';
 import 'package:quran/modules/tasbih/presentation/cubits/s_tasbih.dart';
 
 class WTasbihCounterCard extends StatelessWidget {
@@ -28,6 +29,8 @@ class WTasbihCounterCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The phrase itself stays Arabic; non-Arabic UIs get its meaning under it.
+    final meaning = ETasbihPhrase.of(state.zekrAr)?.meaningKey.tr() ?? '';
     return InkWell(
       borderRadius: BorderRadius.circular(16.r),
       onTap: onTap,
@@ -48,6 +51,10 @@ class WTasbihCounterCard extends StatelessWidget {
                 fontSize: large ? 27.sp : null,
               ),
             ),
+            if (meaning.isNotEmpty) ...[
+              SizedBox(height: 4.h),
+              Text(meaning, textAlign: TextAlign.center, style: AppTextStyles.grey14W400),
+            ],
             SizedBox(height: large ? 32.h : 28.h),
             Container(
               width: large ? 172.r : 146.r,

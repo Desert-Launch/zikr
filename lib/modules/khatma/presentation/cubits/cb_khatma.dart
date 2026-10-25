@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/services/logging/app_logger.dart';
 import 'package:quran/core/services/notifications/notification_budget.dart';
 import 'package:quran/core/services/notifications/notification_channels.dart';
@@ -192,8 +193,8 @@ class CBKhatma extends Cubit<SKhatma> {
       id: _notificationId,
       hour: plan.reminderHour,
       minute: plan.reminderMinute,
-      title: 'ورد الختمة اليومي',
-      body: 'حان وقت قراءة وردك اليومي',
+      title: 'khatma_reminder_notif_title'.tr(),
+      body: 'khatma_reminder_notif_body'.tr(),
       channel: AppNotificationChannels.quranReminders,
       payload: const NotificationPayload(type: 'khatma'),
     );

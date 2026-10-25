@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/theme/brand_colors.dart';
-import 'package:quran/core/widgets/w_localize_rotation.dart';
 import 'package:quran/modules/quran/data/models/m_reciter.dart';
 import 'package:quran/modules/quran/domain/entities/e_download_progress.dart';
 
@@ -20,6 +19,9 @@ class WReciterCard extends StatelessWidget {
     final brand = context.brand;
     final s = stats;
     final styleLabel = reciter.style.labelKey.tr();
+    // The name in the UI language on top, the other script underneath.
+    final title = reciter.nameFor(LocalizeAndTranslate.getLanguageCode());
+    final altName = title == reciter.name ? reciter.arabic : reciter.name;
     final done = s?.downloadedSurahs ?? 0;
     final totalSurahs = s?.totalSurahs ?? 114;
     final parts = <String>[
@@ -54,14 +56,16 @@ class WReciterCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        reciter.arabic.isEmpty ? reciter.name : reciter.arabic,
+                        title,
                         style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700, color: brand.onSurface),
                       ),
-                      SizedBox(height: 2.h),
-                      Text(
-                        reciter.name,
-                        style: TextStyle(fontSize: 11.sp, color: brand.muted),
-                      ),
+                      if (altName.isNotEmpty) ...[
+                        SizedBox(height: 2.h),
+                        Text(
+                          altName,
+                          style: TextStyle(fontSize: 11.sp, color: brand.muted),
+                        ),
+                      ],
                       SizedBox(height: 4.h),
                       Text(
                         parts.join(' · '),
@@ -70,9 +74,7 @@ class WReciterCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                WLocalizeRotation(
-                  child: Icon(Icons.chevron_left_rounded, color: brand.muted, size: 24.r),
-                ),
+                Icon(Icons.chevron_right_rounded, color: brand.muted, size: 24.r),
               ],
             ),
           ),

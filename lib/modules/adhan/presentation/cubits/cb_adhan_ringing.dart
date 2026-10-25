@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/utils/helper/haptics_helper.dart';
 import 'package:quran/modules/adhan/data/sources/local/box_adhan_settings.dart';
 import 'package:quran/modules/adhan/presentation/cubits/cb_adhan_player.dart';
@@ -27,7 +28,7 @@ class CBAdhanRinging extends Cubit<SAdhanRinging> {
       state.copyWith(
         prayerKey: prayerKey,
         startedAt: DateTime.now(),
-        voiceNameAr: _player.adhanForPrayer(prayerKey)?.nameAr ?? '',
+        voiceName: _player.adhanForPrayer(prayerKey)?.nameFor(LocalizeAndTranslate.getLanguageCode()) ?? '',
       ),
     );
 

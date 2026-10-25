@@ -68,7 +68,7 @@ class SNKhatmaEmpty extends StatelessWidget {
                         WKhatmaVirtueCard(
                           title: 'khatma_virtue_title'.tr(),
                           verse: _verse,
-                          reference: '[فاطر: 29]',
+                          reference: 'common_ref_fatir_29'.tr(),
                         ),
                       ],
                     ),

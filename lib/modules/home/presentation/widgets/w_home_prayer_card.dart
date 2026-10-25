@@ -71,7 +71,8 @@ class _DateRow extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            '${DateLabels.weekday(now)} · ${DateLabels.gregorian(now)}',
+            // Short English names: the full ones crowd the Hijri date out.
+            '${DateLabels.weekday(now, short: true)} · ${DateLabels.gregorian(now, short: true)}',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: style,

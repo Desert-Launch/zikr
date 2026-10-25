@@ -89,13 +89,19 @@ class DateLabels {
   static bool _isArabic(String? lang) =>
       (lang ?? LocalizeAndTranslate.getLanguageCode()) == 'ar';
 
-  /// `السبت` / `Saturday`.
-  static String weekday(DateTime date, {String? lang}) =>
-      (_isArabic(lang) ? _arWeekdays : _enWeekdays)[date.weekday - 1];
+  /// `السبت` / `Saturday` — or `Sat` when [short]. Arabic names have no
+  /// customary abbreviation, so they stay whole.
+  static String weekday(DateTime date, {String? lang, bool short = false}) {
+    if (_isArabic(lang)) return _arWeekdays[date.weekday - 1];
+    final name = _enWeekdays[date.weekday - 1];
+    return short ? name.substring(0, 3) : name;
+  }
 
-  /// `29 أغسطس 2026` / `29 August 2026`.
-  static String gregorian(DateTime date, {String? lang}) {
-    final month = (_isArabic(lang) ? _arMonths : _enMonths)[date.month - 1];
+  /// `29 أغسطس 2026` / `29 August 2026` — or `29 Aug 2026` when [short].
+  static String gregorian(DateTime date, {String? lang, bool short = false}) {
+    final isArabic = _isArabic(lang);
+    var month = (isArabic ? _arMonths : _enMonths)[date.month - 1];
+    if (short && !isArabic) month = month.substring(0, 3);
     return '${date.day} $month ${date.year}';
   }
 

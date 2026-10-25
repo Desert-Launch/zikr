@@ -97,7 +97,7 @@ class _SheetBody extends StatelessWidget {
                   ),
                   SizedBox(width: 6.w),
                   Text(
-                    'سورة ${ref.surah} · آية ${ref.ayah}',
+                    'quran_surah_ayah_ref'.tr().replaceFirst('{{surah}}', '${ref.surah}').replaceFirst('{{ayah}}', '${ref.ayah}'),
                     style: TextStyle(
                       color: AppColorsLight.primary,
                       fontWeight: FontWeight.w700,

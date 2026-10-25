@@ -16,6 +16,13 @@ void main() {
       expect(DateLabels.gregorian(mockDay, lang: 'en'), '29 August 2026');
     });
 
+    test('short forms abbreviate English only', () {
+      expect(DateLabels.weekday(mockDay, lang: 'en', short: true), 'Sat');
+      expect(DateLabels.gregorian(mockDay, lang: 'en', short: true), '29 Aug 2026');
+      expect(DateLabels.weekday(mockDay, lang: 'ar', short: true), 'السبت');
+      expect(DateLabels.gregorian(mockDay, lang: 'ar', short: true), '29 أغسطس 2026');
+    });
+
     test('weekday + gregorian reads like the widget date row', () {
       expect(
         DateLabels.weekdayAndGregorian(mockDay, lang: 'ar'),

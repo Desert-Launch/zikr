@@ -144,7 +144,7 @@ class _RingingHeader extends StatelessWidget {
     return BlocBuilder<CBAdhanRinging, SAdhanRinging>(
       buildWhen: (prev, next) =>
           prev.prayerKey != next.prayerKey ||
-          prev.voiceNameAr != next.voiceNameAr ||
+          prev.voiceName != next.voiceName ||
           prev.startedAt != next.startedAt,
       builder: (_, state) {
         final started = state.startedAt;
@@ -179,10 +179,10 @@ class _RingingHeader extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            if (state.voiceNameAr.isNotEmpty) ...[
+            if (state.voiceName.isNotEmpty) ...[
               SizedBox(height: 10.h),
               Text(
-                state.voiceNameAr,
+                state.voiceName,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.8),

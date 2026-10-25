@@ -114,8 +114,9 @@ class WRadioStationTile extends StatelessWidget {
   }
 
   String? _meta(bool isArabic) {
+    final country = station.displayCountry(isArabic: isArabic);
     final parts = <String>[
-      if (station.country != null && station.country!.isNotEmpty) station.country!,
+      if (country != null && country.isNotEmpty) country,
       if (station.frequency != null && station.frequency!.isNotEmpty)
         station.frequency!,
     ];

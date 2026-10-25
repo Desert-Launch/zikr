@@ -88,7 +88,7 @@ class WReciterSheet extends StatelessWidget {
                               horizontal: 4.w,
                             ),
                             title: Text(
-                              r.arabic.isNotEmpty ? r.arabic : r.name,
+                              r.nameFor(LocalizeAndTranslate.getLanguageCode()),
                               style: TextStyle(
                                 fontSize: 14.sp,
                                 fontWeight: active

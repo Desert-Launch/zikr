@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/theme/app_colors.dart';
 import 'package:quran/core/theme/brand_colors.dart';
 import 'package:quran/modules/quran/presentation/cubits/cb_audio_player.dart';
@@ -54,7 +55,9 @@ class WPlayerBar extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                ayah == null ? '—' : 'الآية ${ayah.ayah} · سورة ${ayah.surah}',
+                ayah == null
+                    ? '—'
+                    : 'quran_ayah_surah_ref'.tr().replaceFirst('{{ayah}}', '${ayah.ayah}').replaceFirst('{{surah}}', '${ayah.surah}'),
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,
                 style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.sp),

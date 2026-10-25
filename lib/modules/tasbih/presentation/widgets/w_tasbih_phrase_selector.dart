@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/theme/app_text_styles.dart';
+import 'package:quran/modules/tasbih/domain/entities/e_tasbih_phrase.dart';
 
 class WTasbihPhraseSelector extends StatelessWidget {
   const WTasbihPhraseSelector({
@@ -11,8 +13,9 @@ class WTasbihPhraseSelector extends StatelessWidget {
     required this.onChanged,
   });
 
+  /// The active phrase's Arabic identity ([ETasbihPhrase.arabic]).
   final String selected;
-  final List<String> phrases;
+  final List<ETasbihPhrase> phrases;
   final Color green;
   final ValueChanged<String> onChanged;
 
@@ -27,10 +30,10 @@ class WTasbihPhraseSelector extends StatelessWidget {
         separatorBuilder: (_, __) => SizedBox(width: 8.w),
         itemBuilder: (_, index) {
           final phrase = phrases[index];
-          final active = phrase == selected;
+          final active = phrase.arabic == selected;
           return InkWell(
             borderRadius: BorderRadius.circular(23.r),
-            onTap: () => onChanged(phrase),
+            onTap: () => onChanged(phrase.arabic),
             child: Container(
               alignment: Alignment.center,
               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -40,7 +43,7 @@ class WTasbihPhraseSelector extends StatelessWidget {
                 border: Border.all(color: active ? green : const Color(0xFFE8E7E2)),
               ),
               child: Text(
-                phrase,
+                phrase.labelKey.tr(),
                 style: active
                     ? AppTextStyles.ink14W400.copyWith(color: green, fontWeight: FontWeight.w700)
                     : AppTextStyles.ink14W400,

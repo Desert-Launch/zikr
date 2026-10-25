@@ -43,7 +43,7 @@ class _SNReciterSurahsState extends State<SNReciterSurahs> {
     res.fold((_) {}, (list) {
       final r = list.where((e) => e.id == widget.reciterId).firstOrNull;
       if (r != null) {
-        setState(() => _title = r.arabic.isEmpty ? r.name : r.arabic);
+        setState(() => _title = r.nameFor(LocalizeAndTranslate.getLanguageCode()));
       }
     });
   }

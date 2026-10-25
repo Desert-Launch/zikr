@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:quran/modules/adhan/data/models/m_adhan.dart';
 import 'package:quran/modules/adhan/services/adhan_audio_alarms.dart';
 
 class SAdhanSettings extends Equatable {
@@ -15,9 +16,9 @@ class SAdhanSettings extends Equatable {
     this.adhanVolume = 50,
     this.duaAfterAdhan = true,
     this.preNotifyMinutesPerPrayer = const {},
-    this.selectedVoiceNameAr = '',
+    this.selectedVoice,
     this.voiceIdPerPrayer = const {},
-    this.voiceNamePerPrayer = const {},
+    this.voicePerPrayer = const {},
     this.hasPermission = true,
     this.needsDefaultDownload = false,
     this.pendingDownloadVoiceId,
@@ -62,9 +63,14 @@ class SAdhanSettings extends Equatable {
   /// Per-prayer pre-notify offset in minutes, keyed by prayer key. Missing
   /// key = off.
   final Map<String, int> preNotifyMinutesPerPrayer;
-  final String selectedVoiceNameAr;
+  /// The default voice; null until one is chosen.
+  final MAdhan? selectedVoice;
   final Map<String, String> voiceIdPerPrayer;
-  final Map<String, String> voiceNamePerPrayer;
+
+  /// The voice each prayer plays, falling back to [selectedVoice]. Kept as
+  /// voices rather than names so the UI names them in the current language —
+  /// this cubit is app-wide and outlives a language switch.
+  final Map<String, MAdhan> voicePerPrayer;
   final bool hasPermission;
 
   /// True when the selected default voice is a downloadable (remote) voice
@@ -97,9 +103,9 @@ class SAdhanSettings extends Equatable {
     bool? duaAfterAdhan,
     int? adhanVolume,
     Map<String, int>? preNotifyMinutesPerPrayer,
-    String? selectedVoiceNameAr,
+    MAdhan? selectedVoice,
     Map<String, String>? voiceIdPerPrayer,
-    Map<String, String>? voiceNamePerPrayer,
+    Map<String, MAdhan>? voicePerPrayer,
     bool? hasPermission,
     bool? needsDefaultDownload,
     String? pendingDownloadVoiceId,
@@ -123,9 +129,9 @@ class SAdhanSettings extends Equatable {
       adhanVolume: adhanVolume ?? this.adhanVolume,
       preNotifyMinutesPerPrayer:
           preNotifyMinutesPerPrayer ?? this.preNotifyMinutesPerPrayer,
-      selectedVoiceNameAr: selectedVoiceNameAr ?? this.selectedVoiceNameAr,
+      selectedVoice: selectedVoice ?? this.selectedVoice,
       voiceIdPerPrayer: voiceIdPerPrayer ?? this.voiceIdPerPrayer,
-      voiceNamePerPrayer: voiceNamePerPrayer ?? this.voiceNamePerPrayer,
+      voicePerPrayer: voicePerPrayer ?? this.voicePerPrayer,
       hasPermission: hasPermission ?? this.hasPermission,
       needsDefaultDownload: needsDefaultDownload ?? this.needsDefaultDownload,
       pendingDownloadVoiceId:
@@ -150,9 +156,9 @@ class SAdhanSettings extends Equatable {
     duaAfterAdhan,
     adhanVolume,
     preNotifyMinutesPerPrayer,
-    selectedVoiceNameAr,
+    selectedVoice,
     voiceIdPerPrayer,
-    voiceNamePerPrayer,
+    voicePerPrayer,
     hasPermission,
     needsDefaultDownload,
     pendingDownloadVoiceId,

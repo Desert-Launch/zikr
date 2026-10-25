@@ -8,6 +8,7 @@ import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/services/logging/app_logger.dart';
 import 'package:quran/core/services/media/audio_focus.dart';
 import 'package:quran/core/services/media/media_artwork.dart';
+import 'package:quran/modules/quran/data/models/m_reciter.dart';
 import 'package:quran/modules/quran/data/models/m_surah.dart';
 import 'package:quran/modules/quran/domain/entities/e_ayah_audio_source.dart';
 import 'package:quran/modules/quran/domain/entities/e_download_progress.dart';
@@ -90,7 +91,10 @@ class CBAudioPlayer extends Cubit<SAudioPlayer> {
   final AudioPlayer _player;
 
   String? _activeReciterId;
-  String? _activeReciterName;
+  MReciter? _activeReciter;
+
+  /// Named at use, not when cached: this player outlives a language switch.
+  String? get _activeReciterName => _activeReciter?.nameFor(LocalizeAndTranslate.getLanguageCode());
 
   /// Surah metadata for the active queue (for media-notification titles).
   MSurah? _activeSurah;
@@ -157,7 +161,7 @@ class CBAudioPlayer extends Cubit<SAudioPlayer> {
     final res = await _reciters.active();
     res.fold((_) {}, (r) {
       _activeReciterId = r.id;
-      _activeReciterName = r.arabic.isNotEmpty ? r.arabic : r.name;
+      _activeReciter = r;
       emit(state.copyWith(reciterId: r.id));
     });
   }
@@ -355,7 +359,7 @@ class CBAudioPlayer extends Cubit<SAudioPlayer> {
     res.fold((_) {}, (list) {
       for (final r in list) {
         if (r.id != reciterId) continue;
-        _activeReciterName = r.arabic.isNotEmpty ? r.arabic : r.name;
+        _activeReciter = r;
         return;
       }
     });
@@ -372,9 +376,9 @@ class CBAudioPlayer extends Cubit<SAudioPlayer> {
   }) {
     final tag = MediaItem(
       id: '${ref.surah}_${ref.ayah}',
-      album:
-          'القرآن الكريم${_activeReciterName != null ? ' - $_activeReciterName' : ''}',
-      title: '${surah?.arabic ?? ''} - الآية ${ref.ayah}',
+      album: _mediaAlbum(),
+      title: '${surah?.nameFor(LocalizeAndTranslate.getLanguageCode()) ?? ''} - '
+          '${'quran_ayah_n'.tr().replaceFirst('{{n}}', '${ref.ayah}')}',
       artist: _activeReciterName ?? '',
       artUri: MediaArtwork.uri,
     );
@@ -382,6 +386,12 @@ class CBAudioPlayer extends Cubit<SAudioPlayer> {
       isLocal ? Uri.file(uri) : Uri.parse(uri),
       tag: tag,
     );
+  }
+
+  /// Lock-screen album line: "The Holy Quran - Mishary …".
+  String _mediaAlbum() {
+    final reciter = _activeReciterName;
+    return reciter == null ? 'quran_media_album'.tr() : '${'quran_media_album'.tr()} - $reciter';
   }
 
   /// Audio source for the basmalah lead-in that precedes [ref] (ayah 1 of
@@ -395,9 +405,8 @@ class CBAudioPlayer extends Cubit<SAudioPlayer> {
   }) {
     final tag = MediaItem(
       id: 'basmalah_${ref.surah}',
-      album:
-          'القرآن الكريم${_activeReciterName != null ? ' - $_activeReciterName' : ''}',
-      title: '${surah?.arabic ?? ''} - بسم الله الرحمن الرحيم',
+      album: _mediaAlbum(),
+      title: '${surah?.nameFor(LocalizeAndTranslate.getLanguageCode()) ?? ''} - بسم الله الرحمن الرحيم',
       artist: _activeReciterName ?? '',
       artUri: MediaArtwork.uri,
     );
