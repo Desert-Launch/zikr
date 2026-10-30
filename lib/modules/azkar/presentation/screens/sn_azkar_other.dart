@@ -135,7 +135,7 @@ class _SNAzkarOtherState extends State<SNAzkarOther> {
                           if (category == null) return const SizedBox.shrink();
                           return WAzkarCategoryTile(
                             title: category.nameAr,
-                            count: category.items.length,
+                            count: category.countedItems.length,
                             favorite: favoriteIds.contains(category.id),
                             onFavorite: () => _favorites.toggle(
                               category.id,

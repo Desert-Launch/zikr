@@ -88,7 +88,7 @@ class _SNAzkarHomeState extends State<SNAzkarHome> {
                     ...data.catalog.map(
                       (entry) => WAzkarCategoryCard(
                         title: _catalogName(entry),
-                        count: entry.isOther ? -1 : (byId[entry.slug]?.items.length ?? 0),
+                        count: entry.isOther ? -1 : (byId[entry.slug]?.countedItems.length ?? 0),
                         color: _colorFor(entry.slug),
                         emoji: entry.emoji,
                         onTap: entry.isOther ? _openOther : () => _openCategory(entry.slug),
