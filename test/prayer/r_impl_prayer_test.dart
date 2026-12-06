@@ -83,6 +83,15 @@ class _FakeRemote extends DSRemotePrayer {
 void main() {
   AppTimezone.ensureInitialised();
 
+  // The month under test is the current one, as it is for the app. Every
+  // write prunes months older than the previous one, so a hard-coded month
+  // is deleted the moment it is cached once the calendar has moved two
+  // months past it, and every cache assertion here then fails.
+  final today = DateTime.now();
+  final year = today.year;
+  final month = today.month;
+  final daysInMonth = DateTime(year, month + 1, 0).day;
+
   late Directory tempDir;
 
   setUpAll(() async {
@@ -115,8 +124,8 @@ void main() {
   }) => ParamPrayerCalendar(
     latitude: latitude,
     longitude: longitude,
-    year: 2026,
-    month: 9,
+    year: year,
+    month: month,
     settings: settings,
   );
 
@@ -137,7 +146,7 @@ void main() {
       final calendar = unwrap(result);
 
       expect(calendar.source, EPrayerSource.network);
-      expect(calendar.days, hasLength(30));
+      expect(calendar.days, hasLength(daysInMonth));
       expect(calendar.methodId, 5);
       expect(calendar.methodName, 'Egyptian General Authority of Survey');
       expect(calendar.timezone, 'Africa/Cairo');
@@ -170,8 +179,8 @@ void main() {
           ParamPrayerCalendar(
             latitude: 30.0444,
             longitude: 31.2357,
-            year: 2026,
-            month: 9,
+            year: year,
+            month: month,
             settings: EPrayerSettings.defaults,
             forceRefresh: true,
           ),
@@ -190,8 +199,8 @@ void main() {
           ParamPrayerCalendar(
             latitude: 30.0444,
             longitude: 31.2357,
-            year: 2026,
-            month: 9,
+            year: year,
+            month: month,
             settings: EPrayerSettings.defaults,
             forceRefresh: true, // force it past the fresh-cache shortcut
           ),
@@ -199,7 +208,7 @@ void main() {
       );
 
       expect(calendar.source, EPrayerSource.staleCache);
-      expect(calendar.days, hasLength(30));
+      expect(calendar.days, hasLength(daysInMonth));
     });
 
     test('offline with no cache at all falls back to on-device calculation',
@@ -209,7 +218,7 @@ void main() {
       );
 
       expect(calendar.source, EPrayerSource.calculated);
-      expect(calendar.days, hasLength(30));
+      expect(calendar.days, hasLength(daysInMonth));
       // Never fabricated: a calculated day still has to be a plausible one.
       final day = calendar.days.first;
       expect(day.fajr.isBefore(day.dhuhr), isTrue);
@@ -226,8 +235,8 @@ void main() {
           ParamPrayerCalendar(
             latitude: 30.0444,
             longitude: 31.2357,
-            year: 2026,
-            month: 9,
+            year: year,
+            month: month,
             settings: EPrayerSettings.defaults,
             cacheOnly: true,
             forceRefresh: true, // even asked to refresh, it must not fetch
@@ -236,7 +245,7 @@ void main() {
       );
 
       expect(remote.calendarCalls, 0);
-      expect(calendar.days, hasLength(30));
+      expect(calendar.days, hasLength(daysInMonth));
     });
 
     test('cacheOnly with nothing stored fails rather than calculating', () async {
@@ -247,8 +256,8 @@ void main() {
         ParamPrayerCalendar(
           latitude: 30.0444,
           longitude: 31.2357,
-          year: 2026,
-          month: 9,
+          year: year,
+          month: month,
           settings: EPrayerSettings.defaults,
           cacheOnly: true,
         ),
@@ -357,7 +366,7 @@ void main() {
           latitude: 30.0444,
           longitude: 31.2357,
           settings: EPrayerSettings.defaults,
-          date: DateTime(2026, 9, 12),
+          date: DateTime(year, month, 12),
         ),
       );
 
