@@ -1,4 +1,4 @@
-package com.zikr.mapp.widget
+package com.zikrmobile.app.widget
 
 import android.content.Context
 import android.graphics.Color
@@ -7,8 +7,8 @@ import android.os.Bundle
 import android.appwidget.AppWidgetManager
 import android.view.View
 import android.widget.RemoteViews
-import com.zikr.mapp.MainActivity
-import com.zikr.mapp.R
+import com.zikrmobile.app.MainActivity
+import com.zikrmobile.app.R
 import es.antonborri.home_widget.HomeWidgetLaunchIntent
 
 /**

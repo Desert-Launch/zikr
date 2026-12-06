@@ -26,7 +26,7 @@ class HomeWidgetRouter {
   /// iOS only: the scene delegate's record of the URL that cold-launched the
   /// app (see ios/Runner/SceneDelegate.swift).
   static const MethodChannel _launchUrl = MethodChannel(
-    'com.zikr.mapp/launch_url',
+    'com.zikrmobile.app/launch_url',
   );
 
   StreamSubscription<Uri?>? _clicks;

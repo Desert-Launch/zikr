@@ -21,12 +21,12 @@ class DSPrayerWidget {
   /// Shared container the iOS app and its widget extension both read. Must
   /// match `ios/Runner/Runner.entitlements` and
   /// `ios/PrayerWidget/PrayerWidget.entitlements`.
-  static const String appGroupId = 'group.com.zikr.mapp';
+  static const String appGroupId = 'group.com.zikrmobile.app';
 
   /// Fully-qualified `AppWidgetProvider` class on Android. Qualified because
   /// it lives in a sub-package; the plugin's default would look for it next
   /// to `MainActivity`.
-  static const String androidProvider = 'com.zikr.mapp.widget.PrayerWidgetProvider';
+  static const String androidProvider = 'com.zikrmobile.app.widget.PrayerWidgetProvider';
 
   /// The `kind` the iOS widget declares.
   static const String iosKind = 'PrayerWidget';

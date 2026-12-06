@@ -1,4 +1,4 @@
-package com.zikr.mapp.adhan
+package com.zikrmobile.app.adhan
 
 import android.content.Context
 import android.media.AudioManager

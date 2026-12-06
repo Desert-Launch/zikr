@@ -32,7 +32,7 @@ import 'package:quran/core/services/logging/app_logger.dart';
 /// as the UI isolate or the boot receiver last left them.
 class ReminderSoundAlarms {
   static const MethodChannel _channel = MethodChannel(
-    'com.zikr.mapp/reminder_sound',
+    'com.zikrmobile.app/reminder_sound',
   );
 
   /// Arms [id] to play `res/raw/[rawRes]` daily at [hour]:[minute], replacing

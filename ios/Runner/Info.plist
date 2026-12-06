@@ -107,7 +107,7 @@
 				<key>CFBundleTypeRole</key>
 				<string>Editor</string>
 				<key>CFBundleURLName</key>
-				<string>com.zikr.mapp.widget</string>
+				<string>com.zikrmobile.app.widget</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
 					<string>zikr</string>

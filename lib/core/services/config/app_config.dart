@@ -72,7 +72,7 @@ class AppConfig {
   // ── Settings › Rate the app ──────────────────────────────────────────────
 
   /// The Play listing — the Android application id.
-  static const String playStoreUrl = 'https://play.google.com/store/apps/details?id=com.zikr.mapp';
+  static const String playStoreUrl = 'https://play.google.com/store/apps/details?id=com.zikrmobile.app';
 
   /// The numeric App Store id (App Store Connect › App Information › Apple ID).
   ///

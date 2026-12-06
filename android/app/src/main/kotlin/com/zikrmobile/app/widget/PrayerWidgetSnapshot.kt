@@ -1,4 +1,4 @@
-package com.zikr.mapp.widget
+package com.zikrmobile.app.widget
 
 import android.content.Context
 import org.json.JSONObject

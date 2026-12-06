@@ -1,4 +1,4 @@
-package com.zikr.mapp.adhan
+package com.zikrmobile.app.adhan
 
 import android.app.Activity
 import android.app.KeyguardManager
@@ -12,7 +12,7 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.TextView
-import com.zikr.mapp.R
+import com.zikrmobile.app.R
 import java.util.Calendar
 import java.util.Locale
 

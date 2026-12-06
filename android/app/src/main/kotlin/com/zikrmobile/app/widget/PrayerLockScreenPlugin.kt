@@ -1,4 +1,4 @@
-package com.zikr.mapp.widget
+package com.zikrmobile.app.widget
 
 import android.content.Context
 import io.flutter.plugin.common.MethodCall
@@ -43,6 +43,6 @@ class PrayerLockScreenPlugin(private val context: Context) : MethodChannel.Metho
     }
 
     companion object {
-        const val CHANNEL = "com.zikr.mapp/prayer_lock_screen"
+        const val CHANNEL = "com.zikrmobile.app/prayer_lock_screen"
     }
 }

@@ -7,7 +7,7 @@
 	     on both App IDs in the developer portal. -->
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.zikr.mapp</string>
+		<string>group.com.zikrmobile.app</string>
 	</array>
 </dict>
 </plist>

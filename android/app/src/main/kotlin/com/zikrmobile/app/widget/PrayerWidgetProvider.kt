@@ -1,4 +1,4 @@
-package com.zikr.mapp.widget
+package com.zikrmobile.app.widget
 
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName

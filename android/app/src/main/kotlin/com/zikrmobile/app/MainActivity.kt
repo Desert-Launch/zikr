@@ -1,11 +1,11 @@
-package com.zikr.mapp
+package com.zikrmobile.app
 
 import com.ryanheise.audioservice.AudioServiceActivity
-import com.zikr.mapp.adhan.AdhanAlarmPlugin
-import com.zikr.mapp.adhan.AdhanAlarmVolume
-import com.zikr.mapp.maps.MapsSdkPlugin
-import com.zikr.mapp.reminder.ReminderSoundPlugin
-import com.zikr.mapp.widget.PrayerLockScreenPlugin
+import com.zikrmobile.app.adhan.AdhanAlarmPlugin
+import com.zikrmobile.app.adhan.AdhanAlarmVolume
+import com.zikrmobile.app.maps.MapsSdkPlugin
+import com.zikrmobile.app.reminder.ReminderSoundPlugin
+import com.zikrmobile.app.widget.PrayerLockScreenPlugin
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 

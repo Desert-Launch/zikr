@@ -1,4 +1,4 @@
-package com.zikr.mapp.reminder
+package com.zikrmobile.app.reminder
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -284,7 +284,7 @@ object ReminderSoundScheduler {
         Intent(context, ReminderSoundReceiver::class.java).apply {
             // Per-id action: extras are ignored by Intent.filterEquals, the
             // action is not, so this is what keeps each alarm cancellable.
-            action = "com.zikr.mapp.reminder.PLAY_$id"
+            action = "com.zikrmobile.app.reminder.PLAY_$id"
             putExtra(EXTRA_ID, id)
             putExtra(EXTRA_RAW, rawRes)
             putExtra(EXTRA_HOUR, hour)
@@ -303,7 +303,7 @@ object ReminderSoundScheduler {
             context,
             id,
             Intent(context, ReminderSoundReceiver::class.java).apply {
-                action = "com.zikr.mapp.reminder.PLAY_$id"
+                action = "com.zikrmobile.app.reminder.PLAY_$id"
             },
             pendingIntentFlags(),
         )

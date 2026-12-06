@@ -93,7 +93,7 @@ struct PrayerSnapshot: Decodable {
 
     /// Shared container the app writes into. Must match `Runner.entitlements`,
     /// `PrayerWidget.entitlements` and `DSPrayerWidget.appGroupId` in Dart.
-    static let appGroup = "group.com.zikr.mapp"
+    static let appGroup = "group.com.zikrmobile.app"
 
     let v: Int
     let lang: String

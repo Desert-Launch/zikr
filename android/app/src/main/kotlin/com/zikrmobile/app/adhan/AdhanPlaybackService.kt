@@ -1,4 +1,4 @@
-package com.zikr.mapp.adhan
+package com.zikrmobile.app.adhan
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -24,7 +24,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import android.provider.Settings
 import androidx.core.app.NotificationCompat
-import com.zikr.mapp.R
+import com.zikrmobile.app.R
 
 /**
  * Foreground service that plays the full adhan clip ([R.raw] resource named by
@@ -707,16 +707,16 @@ class AdhanPlaybackService : Service(), SensorEventListener {
     }
 
     companion object {
-        const val ACTION_STOP = "com.zikr.mapp.adhan.STOP"
+        const val ACTION_STOP = "com.zikrmobile.app.adhan.STOP"
 
         /** Broadcast when playback ends, so [AdhanAlarmActivity] can dismiss. */
-        const val ACTION_FINISHED = "com.zikr.mapp.adhan.FINISHED"
+        const val ACTION_FINISHED = "com.zikrmobile.app.adhan.FINISHED"
 
         /**
          * Broadcast when the adhan ends and the du'a begins, so a visible
          * [AdhanAlarmActivity] can switch to its du'a state instead of closing.
          */
-        const val ACTION_DUA = "com.zikr.mapp.adhan.DUA"
+        const val ACTION_DUA = "com.zikrmobile.app.adhan.DUA"
 
         /** `res/raw` name of the post-adhan du'a clip. */
         private const val DUA_RAW = "doaa_after_azan"

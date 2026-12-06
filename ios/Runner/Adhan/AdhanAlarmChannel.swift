@@ -2,7 +2,7 @@ import Flutter
 import Foundation
 import UIKit
 
-/// iOS side of the `com.zikr.mapp/adhan_alarm` method channel.
+/// iOS side of the `com.zikrmobile.app/adhan_alarm` method channel.
 ///
 /// # This channel no longer arms alarms on iOS
 ///
@@ -57,7 +57,7 @@ import UIKit
 /// own scheduled notification so the user is never left with silence.
 final class AdhanAlarmChannel {
 
-    static let channelName = "com.zikr.mapp/adhan_alarm"
+    static let channelName = "com.zikrmobile.app/adhan_alarm"
 
     private let fallback = AdhanCriticalFallback()
 

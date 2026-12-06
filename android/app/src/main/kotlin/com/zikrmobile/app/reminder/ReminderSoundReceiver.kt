@@ -1,4 +1,4 @@
-package com.zikr.mapp.reminder
+package com.zikrmobile.app.reminder
 
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
@@ -11,7 +11,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
-import com.zikr.mapp.adhan.AdhanAlarmVolume
+import com.zikrmobile.app.adhan.AdhanAlarmVolume
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**

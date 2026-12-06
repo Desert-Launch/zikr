@@ -1,4 +1,4 @@
-package com.zikr.mapp.reminder
+package com.zikrmobile.app.reminder
 
 import android.content.Context
 import io.flutter.plugin.common.MethodCall
@@ -89,6 +89,6 @@ class ReminderSoundPlugin(private val context: Context) : MethodChannel.MethodCa
     }
 
     companion object {
-        const val CHANNEL = "com.zikr.mapp/reminder_sound"
+        const val CHANNEL = "com.zikrmobile.app/reminder_sound"
     }
 }

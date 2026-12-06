@@ -17,7 +17,9 @@ import 'package:quran/core/services/logging/app_logger.dart';
 /// - Android: the SDK only reads the manifest, so this reports whether the
 ///   build put a key in it.
 class MapsSdk {
-  static const MethodChannel _channel = MethodChannel('com.zikr.mapp/maps_sdk');
+  static const MethodChannel _channel = MethodChannel(
+    'com.zikrmobile.app/maps_sdk',
+  );
 
   /// False when there is no key, on other platforms, or when the native side
   /// can't be reached — the screen then keeps its photo.

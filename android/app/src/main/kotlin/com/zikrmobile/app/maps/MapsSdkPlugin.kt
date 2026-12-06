@@ -1,4 +1,4 @@
-package com.zikr.mapp.maps
+package com.zikrmobile.app.maps
 
 import android.content.Context
 import android.content.pm.PackageManager
@@ -37,7 +37,7 @@ class MapsSdkPlugin(private val context: Context) : MethodChannel.MethodCallHand
     }
 
     companion object {
-        const val CHANNEL = "com.zikr.mapp/maps_sdk"
+        const val CHANNEL = "com.zikrmobile.app/maps_sdk"
         private const val KEY_NAME = "com.google.android.geo.API_KEY"
     }
 }

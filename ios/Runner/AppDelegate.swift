@@ -61,7 +61,7 @@ import workmanager_apple
   /// The key comes from Dart, not the native build, so the two can't disagree:
   /// the Codemagic build only compiles the key into Dart (see MapsSdk).
   private static func registerMapsSdk(with messenger: FlutterBinaryMessenger) {
-    let channel = FlutterMethodChannel(name: "com.zikr.mapp/maps_sdk", binaryMessenger: messenger)
+    let channel = FlutterMethodChannel(name: "com.zikrmobile.app/maps_sdk", binaryMessenger: messenger)
     // The SDK takes a key once per launch; a hot restart asks again.
     var provided = false
     channel.setMethodCallHandler { call, result in
@@ -82,7 +82,7 @@ import workmanager_apple
   /// home_widget can no longer see under scenes. Dart asks after runApp, long
   /// after the scene has connected and recorded it.
   private static func registerLaunchUrl(with messenger: FlutterBinaryMessenger) {
-    let channel = FlutterMethodChannel(name: "com.zikr.mapp/launch_url", binaryMessenger: messenger)
+    let channel = FlutterMethodChannel(name: "com.zikrmobile.app/launch_url", binaryMessenger: messenger)
     channel.setMethodCallHandler { call, result in
       guard call.method == "initialUrl" else {
         result(FlutterMethodNotImplemented)

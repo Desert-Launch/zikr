@@ -1,4 +1,4 @@
-package com.zikr.mapp.widget
+package com.zikrmobile.app.widget
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -36,8 +36,8 @@ import android.os.Build
  * is always right, which is why it is the larger of the two.
  */
 object PrayerWidgetAlarms {
-    const val ACTION_TICK = "com.zikr.mapp.widget.PRAYER_TICK"
-    const val ACTION_BOUNDARY = "com.zikr.mapp.widget.PRAYER_BOUNDARY"
+    const val ACTION_TICK = "com.zikrmobile.app.widget.PRAYER_TICK"
+    const val ACTION_BOUNDARY = "com.zikrmobile.app.widget.PRAYER_BOUNDARY"
 
     private const val REQUEST_TICK = 930_001
     private const val REQUEST_BOUNDARY = 930_002

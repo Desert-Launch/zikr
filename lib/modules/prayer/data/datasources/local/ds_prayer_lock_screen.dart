@@ -18,7 +18,7 @@ import 'package:quran/core/services/logging/app_logger.dart';
 /// form is a widget the user adds ([hasLockScreenWidget]).
 class DSPrayerLockScreen {
   static const MethodChannel _channel = MethodChannel(
-    'com.zikr.mapp/prayer_lock_screen',
+    'com.zikrmobile.app/prayer_lock_screen',
   );
 
   static const String _tag = 'DSPrayerLockScreen';

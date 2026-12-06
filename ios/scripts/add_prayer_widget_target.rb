@@ -12,9 +12,9 @@
 # It is idempotent — run it again after a clean checkout or if the target was
 # removed, and it is a no-op when the target already exists. What it wires:
 #
-#   * an app-extension target `PrayerWidget` (bundle id com.zikr.mapp.PrayerWidget,
+#   * an app-extension target `PrayerWidget` (bundle id com.zikrmobile.app.PrayerWidget,
 #     iOS 15.0, Swift 5) built from ios/PrayerWidget/*.swift + Assets.xcassets;
-#   * Info.plist, entitlements (App Group group.com.zikr.mapp), team + automatic
+#   * Info.plist, entitlements (App Group group.com.zikrmobile.app), team + automatic
 #     signing, and Flutter/Generated.xcconfig as the base configuration so the
 #     extension carries the app's FLUTTER_BUILD_NAME / FLUTTER_BUILD_NUMBER;
 #   * WidgetKit + SwiftUI in the Frameworks phase;
@@ -28,7 +28,7 @@ require 'xcodeproj'
 
 PROJECT_PATH = File.expand_path('../Runner.xcodeproj', __dir__)
 TARGET_NAME = 'PrayerWidget'
-BUNDLE_ID = 'com.zikr.mapp.PrayerWidget'
+BUNDLE_ID = 'com.zikrmobile.app.PrayerWidget'
 DEPLOYMENT_TARGET = '15.0'
 TEAM = 'C958H28PV6'
 SOURCES = %w[PrayerWidgetBundle.swift PrayerWidget.swift PrayerWidgetView.swift PrayerLockScreenView.swift PrayerSnapshot.swift].freeze

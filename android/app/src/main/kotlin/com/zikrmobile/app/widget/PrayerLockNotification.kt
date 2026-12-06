@@ -1,4 +1,4 @@
-package com.zikr.mapp.widget
+package com.zikrmobile.app.widget
 
 import android.Manifest
 import android.app.Notification
@@ -20,7 +20,7 @@ import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.zikr.mapp.R
+import com.zikrmobile.app.R
 
 /**
  * The opt-in "prayer times on the lock screen": an ongoing notification that
@@ -43,7 +43,7 @@ import com.zikr.mapp.R
  * around. The app reads and writes it through [PrayerLockScreenPlugin].
  */
 object PrayerLockNotification {
-    const val ACTION_DISMISSED = "com.zikr.mapp.widget.PRAYER_LOCK_DISMISSED"
+    const val ACTION_DISMISSED = "com.zikrmobile.app.widget.PRAYER_LOCK_DISMISSED"
 
     private const val CHANNEL_ID = "prayer_lock_screen"
     private const val NOTIFICATION_ID = 930_100

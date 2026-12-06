@@ -1,10 +1,10 @@
-package com.zikr.mapp.adhan
+package com.zikrmobile.app.adhan
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
-import com.zikr.mapp.widget.PrayerWidgetProvider
+import com.zikrmobile.app.widget.PrayerWidgetProvider
 
 /**
  * Fired by [AdhanAlarmScheduler]'s exact alarm at a prayer time. Starts the

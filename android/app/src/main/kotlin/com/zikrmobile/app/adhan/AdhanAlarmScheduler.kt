@@ -1,4 +1,4 @@
-package com.zikr.mapp.adhan
+package com.zikrmobile.app.adhan
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -201,7 +201,7 @@ object AdhanAlarmScheduler {
             // The per-id action keeps each PendingIntent distinct for
             // cancellation (extras are ignored by Intent.filterEquals, the
             // action is not).
-            action = "com.zikr.mapp.adhan.FIRE_$id"
+            action = "com.zikrmobile.app.adhan.FIRE_$id"
             putExtra(EXTRA_ID, id)
             putExtra(EXTRA_RAW, rawRes)
             putExtra(EXTRA_TITLE, title)
@@ -227,7 +227,7 @@ object AdhanAlarmScheduler {
             context,
             id,
             Intent(context, AdhanAlarmReceiver::class.java).apply {
-                action = "com.zikr.mapp.adhan.FIRE_$id"
+                action = "com.zikrmobile.app.adhan.FIRE_$id"
             },
             pendingIntentFlags(),
         )

@@ -40,7 +40,7 @@
 # ── App entry points reached only from the manifest / AlarmManager ────────────
 # Referenced by name from AndroidManifest.xml and PendingIntents, never called
 # from Kotlin/Java code R8 can see.
--keep class com.zikr.mapp.adhan.** { *; }
+-keep class com.zikrmobile.app.adhan.** { *; }
 
 # ── Plugins with reflective / native entry points ────────────────────────────
 -keep class com.ryanheise.audioservice.** { *; }

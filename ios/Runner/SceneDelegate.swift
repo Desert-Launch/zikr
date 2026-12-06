@@ -12,7 +12,7 @@ import UIKit
 class SceneDelegate: FlutterSceneDelegate {
   /// The URL the app was cold-launched with (a home-screen widget tap). Under
   /// scenes iOS no longer puts it in launchOptions, which is where home_widget
-  /// looks for it, so Dart reads it from here over `com.zikr.mapp/launch_url`.
+  /// looks for it, so Dart reads it from here over `com.zikrmobile.app/launch_url`.
   private(set) static var launchURL: URL?
 
   override func scene(

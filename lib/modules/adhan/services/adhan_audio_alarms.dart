@@ -95,7 +95,7 @@ class AdhanAlarmPermissions extends Equatable {
 /// MainActivity-registered channel doesn't exist, so a [MissingPluginException]
 /// is swallowed and the caller keeps the notification-sound fallback.
 class AdhanAudioAlarms {
-  static const MethodChannel _channel = MethodChannel('com.zikr.mapp/adhan_alarm');
+  static const MethodChannel _channel = MethodChannel('com.zikrmobile.app/adhan_alarm');
 
   /// Arms an alarm at [when] that plays the `res/raw/<rawRes>` clip
   /// (Android) or the bundled `<rawRes>.caf` (iOS).

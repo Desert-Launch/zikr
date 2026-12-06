@@ -1,4 +1,4 @@
-package com.zikr.mapp.adhan
+package com.zikrmobile.app.adhan
 
 import android.app.NotificationManager
 import android.content.ActivityNotFoundException
@@ -269,6 +269,6 @@ class AdhanAlarmPlugin(private val context: Context) : MethodChannel.MethodCallH
     }
 
     companion object {
-        const val CHANNEL = "com.zikr.mapp/adhan_alarm"
+        const val CHANNEL = "com.zikrmobile.app/adhan_alarm"
     }
 }

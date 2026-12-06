@@ -1,9 +1,9 @@
-package com.zikr.mapp.adhan
+package com.zikrmobile.app.adhan
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.zikr.mapp.reminder.ReminderSoundScheduler
+import com.zikrmobile.app.reminder.ReminderSoundScheduler
 
 /**
  * Re-arms the persisted adhan audio alarms after a reboot or app update — the
