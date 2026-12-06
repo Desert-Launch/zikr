@@ -12,6 +12,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <!-- Home › Recite: the recitation checker web page records the user
+         (getUserMedia). The WebView needs both for WebRTC audio capture. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
     <!-- Lets AdhanPlaybackService's notification launch AdhanAlarmActivity over
          the lockscreen. Auto-granted below API 34; user-revocable on Android 14+
          (we degrade to a heads-up notification if revoked). -->

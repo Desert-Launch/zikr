@@ -43,6 +43,13 @@ post_install do |installer|
     # Xcode 27 rejects deployment targets below 15.0; keep pods on the app floor.
     target.build_configurations.each do |config|
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+
+      # permission_handler compiles every iOS permission out unless its macro
+      # is set. Recite asks for the microphone before opening its web page.
+      if target.name == 'permission_handler_apple'
+        defs = Array(config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] || '$(inherited)')
+        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = defs + ['PERMISSION_MICROPHONE=1']
+      end
     end
   end
 end

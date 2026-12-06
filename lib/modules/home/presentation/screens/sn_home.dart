@@ -5,15 +5,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:quran/core/assets/assets.gen.dart';
 import 'package:quran/core/extension/build_context.dart';
 import 'package:quran/core/services/routes/routes_names.dart';
+import 'package:quran/core/utils/helper/app_alert.dart';
 import 'package:quran/core/widgets/w_shared_scaffold.dart';
 import 'package:quran/modules/home/presentation/widgets/w_home_feature_card.dart';
 import 'package:quran/modules/home/presentation/widgets/w_home_header_banner.dart';
 import 'package:quran/modules/home/presentation/widgets/w_home_wide_feature.dart';
 import 'package:quran/modules/prayer/presentation/cubits/cb_prayer_times.dart';
 import 'package:quran/modules/quran/presentation/cubits/cb_daily_verse.dart';
+import 'package:quran/modules/recite/presentation/widgets/w_recite_mic_dialog.dart';
 
 class SNHome extends StatefulWidget {
   const SNHome({super.key});
@@ -45,6 +48,26 @@ class _SNHomeState extends State<SNHome> {
   void dispose() {
     _ticker?.cancel();
     super.dispose();
+  }
+
+  /// Recite records the user, so it opens only once the microphone is granted.
+  /// Already blocked → the system won't ask again, so point to settings; denied
+  /// just now → say why nothing opened and leave the next tap to ask again.
+  Future<void> _openRecite() async {
+    final mic = Permission.microphone;
+    final current = await mic.status;
+    if (!mounted) return;
+    if (current.isPermanentlyDenied || current.isRestricted) {
+      await WReciteMicDialog.show(context);
+      return;
+    }
+    final granted = current.isGranted || (await mic.request()).isGranted;
+    if (!mounted) return;
+    if (granted) {
+      unawaited(Modular.to.pushNamed(ReciteRoutes.fullHome()));
+    } else {
+      AppAlert.error('recite_mic_denied'.tr());
+    }
   }
 
   @override
@@ -203,12 +226,11 @@ class _SNHomeState extends State<SNHome> {
           route: RoutesNames.remindersBase,
         ),
         WHomeFeatureCard(
-          icon: Assets.icons.headphones.path,
-          title: 'home_podcast'.tr(),
-          subtitle: 'home_podcast_hint'.tr(),
+          icon: Assets.icons.microphone.path,
+          title: 'home_recite'.tr(),
+          subtitle: 'home_recite_hint'.tr(),
           color: _gold,
-          route: RoutesNames.adhanBase,
-          comingSoon: true,
+          onTap: _openRecite,
         ),
       ]),
       gap(),

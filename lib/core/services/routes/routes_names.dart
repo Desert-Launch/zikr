@@ -20,6 +20,7 @@ class RoutesNames {
   static const String adhanBase = '/adhan/';
   static const String radioBase = '/radio/';
   static const String liveBase = '/live/';
+  static const String reciteBase = '/recite/';
   static const String azkarBase = '/azkar/';
   static const String tasbihBase = '/tasbih/';
   static const String remindersBase = '/reminders/';
@@ -81,6 +82,16 @@ class LiveRoutes {
   /// Player for a specific channel by its selection [channelId] (e.g. 'makkah').
   static String playerFor(String channelId) =>
       '${RoutesNames.liveBase}player?channel=$channelId';
+}
+
+class ReciteRoutes {
+  ReciteRoutes._();
+
+  /// Recitation-check web page sub-route within the recite module ('/recite/').
+  /// Open it through the microphone gate on Home, never directly.
+  static const String home = '/';
+
+  static String fullHome() => RoutesNames.reciteBase;
 }
 
 class QuranRoutes {

@@ -74,7 +74,7 @@
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 		<string>تحديد موقعك يُستخدم لحساب مواقيت الصلاة وعرض المساجد القريبة. Your location is used to calculate prayer times and show nearby mosques.</string>
 		<key>NSMicrophoneUsageDescription</key>
-		<string>لا يستخدم هذا التطبيق الميكروفون. This app does not use the microphone; this permission is only required by the audio playback library.</string>
+		<string>يُستخدم الميكروفون في التسميع للاستماع إلى تلاوتك وتصحيحها. The microphone is used by Recite to listen to your recitation and check it.</string>
 		<key>UIBackgroundModes</key>
 		<array>
 			<string>audio</string>

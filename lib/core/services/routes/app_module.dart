@@ -117,6 +117,7 @@ import 'package:quran/modules/quran/services/basmalah_bootstrap.dart';
 import 'package:quran/modules/quran/services/tafsir_bootstrap.dart';
 import 'package:quran/modules/radio/presentation/cubits/cb_radio_player.dart';
 import 'package:quran/modules/radio/radio_module.dart';
+import 'package:quran/modules/recite/recite_module.dart';
 import 'package:quran/modules/reminders/data/sources/local/box_reminders.dart';
 import 'package:quran/modules/reminders/presentation/cubits/cb_reminders.dart';
 import 'package:quran/modules/reminders/reminders_module.dart';
@@ -536,6 +537,7 @@ class AppModule extends Module {
     r.module(RoutesNames.adhanBase, module: AdhanModule());
     r.module(RoutesNames.radioBase, module: RadioModule());
     r.module(RoutesNames.liveBase, module: LiveModule());
+    r.module(RoutesNames.reciteBase, module: ReciteModule());
     r.module(RoutesNames.azkarBase, module: AzkarModule());
     r.module(RoutesNames.tasbihBase, module: TasbihModule());
     r.module(RoutesNames.remindersBase, module: RemindersModule());

@@ -130,6 +130,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/location.svg
   SvgGenImage get location => const SvgGenImage('assets/icons/location.svg');
 
+  /// File path: assets/icons/microphone.svg
+  SvgGenImage get microphone =>
+      const SvgGenImage('assets/icons/microphone.svg');
+
   /// File path: assets/icons/moon.svg
   SvgGenImage get moon => const SvgGenImage('assets/icons/moon.svg');
 
@@ -178,6 +182,7 @@ class $AssetsIconsGen {
     heart,
     hexagon,
     location,
+    microphone,
     moon,
     send,
     shield,

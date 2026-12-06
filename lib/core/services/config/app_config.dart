@@ -59,6 +59,10 @@ class AppConfig {
 
   static const String websiteUrl = 'https://www.Zikrapp.app';
 
+  /// The recitation checker (Home › Recite), embedded in a web view. It records
+  /// through the page's microphone, so the app asks for the mic before opening.
+  static const String reciteUrl = 'https://zikrapp.app/recite';
+
   /// Also quoted by the privacy policy (`assets/legal/privacy_*.md`) — change
   /// both together.
   static const String supportEmail = 'support@Zikrapp.app';
