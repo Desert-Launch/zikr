@@ -53,3 +53,6 @@ dart_defines.json
 
 # App Store Connect API keys (xcodebuild -authenticationKeyPath). Never commit.
 *.p8
+
+# Store listing screenshots and their sources; kept local, not versioned.
+store-images/
