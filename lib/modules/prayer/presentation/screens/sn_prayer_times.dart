@@ -39,10 +39,31 @@ class _SNPrayerTimesState extends State<SNPrayerTimes> with WidgetsBindingObserv
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() {});
-    });
+    _scheduleTick();
     Future.microtask(_cubit.refresh);
+  }
+
+  /// Repaints at the next minute boundary, then at every one after it.
+  ///
+  /// Nothing here reads finer than a minute — the countdown is HH:MM, the bar
+  /// moves a percent at a time, and prayer times fall on the minute — so the
+  /// old once-a-second rebuild of the whole screen redrew identical frames 59
+  /// times out of 60. Re-aimed at the boundary on every tick rather than run
+  /// as a periodic timer, so it can't drift off the minute the countdown
+  /// actually changes on. The small overshoot keeps an early wake-up from
+  /// landing just before the boundary and repainting the old minute.
+  void _scheduleTick() {
+    _ticker?.cancel();
+    const perMinute = Duration.microsecondsPerMinute;
+    final intoMinute = DateTime.now().microsecondsSinceEpoch % perMinute;
+    final delay =
+        Duration(microseconds: perMinute - intoMinute) +
+        const Duration(milliseconds: 250);
+    _ticker = Timer(delay, () {
+      if (!mounted) return;
+      setState(() {});
+      _scheduleTick();
+    });
   }
 
   @override
@@ -52,18 +73,34 @@ class _SNPrayerTimesState extends State<SNPrayerTimes> with WidgetsBindingObserv
     super.dispose();
   }
 
-  /// Picks the times up again when the user comes back from the system settings
-  /// [CBPrayerTimes.retry] sent them to.
+  /// Stops the minute tick while the app is out of sight, and on the way back
+  /// catches the screen up at once and picks the times up again when the user
+  /// returns from the system settings [CBPrayerTimes.retry] sent them to.
   ///
-  /// Without this the screen would still be showing "location is off" after
-  /// they had just switched it on, and the retry button would read as broken
-  /// for a second time. Guarded on there being nothing to show, so returning to
-  /// a screen that already has times never triggers a fetch.
+  /// The tick used to run on in the background for as long as anything kept
+  /// the process alive — an adhan, a recitation — rebuilding a screen nobody
+  /// could see.
+  ///
+  /// Without the refresh the screen would still be showing "location is off"
+  /// after they had just switched it on, and the retry button would read as
+  /// broken for a second time. Guarded on there being nothing to show, so
+  /// returning to a screen that already has times never triggers a fetch.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed) return;
-    if (_cubit.state.hasTimes) return;
-    _cubit.refresh();
+    switch (state) {
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.paused:
+      case AppLifecycleState.detached:
+        _ticker?.cancel();
+        _ticker = null;
+      case AppLifecycleState.resumed:
+        setState(() {});
+        _scheduleTick();
+        if (!_cubit.state.hasTimes) _cubit.refresh();
+      case AppLifecycleState.inactive:
+        // Still on screen (a system sheet over it, a call banner) — keep going.
+        break;
+    }
   }
 
   @override
