@@ -149,11 +149,16 @@ class AdhanScheduler {
 
   /// Whether this instance has armed the window itself since it was created.
   /// Until it has, the pending list can't be trusted to mean "armed" — see
-  /// [AdhanWindowDiff.between].
+  /// [AdhanWindowDiff.between] — unless [alarmsSurvivedAtStart] vouches for it.
   bool _windowTrusted = false;
 
-  /// Fingerprint of each native full-adhan alarm armed by this process. The
-  /// native side has no read-back, so this is how a later rebuild knows an
+  /// Whether the alarms armed before this process began are known to still be
+  /// armed — see [alarmsSurvivedAtStart].
+  Future<bool>? _survivedAtStart;
+
+  /// Fingerprint of each native full-adhan alarm known to be armed: those this
+  /// process armed, plus — once [alarmsSurvivedAtStart] has vouched for them —
+  /// those read back from the native mirror. This is how a rebuild knows an
   /// alarm is already armed exactly as planned.
   final Map<int, String> _armedAudio = {};
 
@@ -180,6 +185,17 @@ class AdhanScheduler {
 
   /// Read-only view of the scheduled fire times (see [_scheduledTimes]).
   Map<int, DateTime> get scheduledTimes => Map.unmodifiable(_scheduledTimes);
+
+  /// Whether every alarm armed at the last full re-arm — adhan window, native
+  /// adhans, user reminders — is known to have survived until this process
+  /// started: no reboot, force-stop, update or permission revoke since, and
+  /// recent enough to trust. Android only; false everywhere else.
+  ///
+  /// Asked once and kept for the process — it describes how the process
+  /// started, so the answer can't change while it runs. Boot uses it to skip
+  /// re-registering what is provably still registered.
+  Future<bool> alarmsSurvivedAtStart() =>
+      _survivedAtStart ??= _audioAlarms.alarmsSurvived();
 
   /// Rebuilds the adhan window from prayer times, touching only what changed.
   /// Safe to call repeatedly. A call that arrives mid-run is not dropped: the
@@ -415,13 +431,29 @@ class AdhanScheduler {
   /// is (re)scheduled in place — the same id replaces, so nothing is cancelled
   /// first — and only ids the plan no longer holds are cancelled. The first
   /// pass of a process (and a [force]d one) re-arms every entry anyway, since
-  /// only then can a force-stop's lost alarms be told apart from armed ones.
+  /// only then can a force-stop's lost alarms be told apart from armed ones —
+  /// unless [alarmsSurvivedAtStart] says nothing was lost, which on the OEMs
+  /// that kill the process all day is most cold starts.
   Future<void> _applyPlan(
     List<_PlannedAlert> plan, {
     required bool armAudioAlarms,
     required bool force,
   }) async {
-    final trusted = _windowTrusted && !force;
+    var trusted = _windowTrusted && !force;
+    // UI isolate only: the survival check and the read-back both go through
+    // the native channel the background isolate can't reach. Asked even on a
+    // forced pass, which ignores the answer: this pass is about to mark the
+    // alarms armed, and the answer has to be settled before that, or boot
+    // would read this process's own mark as the previous one surviving.
+    if (!trusted && armAudioAlarms) {
+      final survived = await alarmsSurvivedAtStart();
+      if (survived && !force) {
+        _armedAudio
+          ..clear()
+          ..addAll(await _audioAlarms.armedFingerprints());
+        trusted = true;
+      }
+    }
     if (!trusted) {
       // Native alarms have no read-back to diff against, so an untrusted pass
       // re-arms them from scratch. [_testId] is spared for the same reason
@@ -488,6 +520,9 @@ class AdhanScheduler {
       _scheduledTimes[alert.id] = alert.when;
     }
     _windowTrusted = true;
+    // Everything planned was just armed from scratch — the point the next
+    // process's [alarmsSurvivedAtStart] measures from.
+    if (!trusted && armAudioAlarms) await _audioAlarms.markAlarmsArmed();
 
     // Diagnostic: surface how many adhan notifications are actually queued
     // after a rebuild. A 0 here (with permission + location present) points
@@ -532,6 +567,7 @@ class AdhanScheduler {
       volume: audio.volume,
       vibrate: audio.vibrate,
       duaAfter: audio.duaAfter,
+      fingerprint: alert.fingerprint,
     );
     if (armed) {
       _armedAudio[alert.id] = alert.fingerprint;

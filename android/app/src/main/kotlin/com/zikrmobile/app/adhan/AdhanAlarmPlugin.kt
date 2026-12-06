@@ -47,6 +47,7 @@ class AdhanAlarmPlugin(private val context: Context) : MethodChannel.MethodCallH
                         ?: AdhanAlarmScheduler.DEFAULT_VOLUME,
                     call.argument<Boolean>("vibrate") ?: false,
                     call.argument<Boolean>("duaAfter") ?: true,
+                    call.argument<String>("fingerprint"),
                 )
                 result.success(true)
             }
@@ -63,6 +64,12 @@ class AdhanAlarmPlugin(private val context: Context) : MethodChannel.MethodCallH
                 AdhanAlarmScheduler.cancelAll(context, intSet(call, "exceptIds"))
                 result.success(true)
             }
+            "alarmsSurvived" -> result.success(AlarmContinuity.survived(context))
+            "markAlarmsArmed" -> {
+                AlarmContinuity.markArmed(context)
+                result.success(true)
+            }
+            "armedFingerprints" -> result.success(AdhanAlarmScheduler.armedFingerprints(context))
             "canScheduleExact" -> result.success(AdhanAlarmScheduler.canScheduleExact(context))
             "permissions" -> result.success(permissions())
             // Android grants exact alarms via a settings page, not a runtime

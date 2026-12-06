@@ -125,6 +125,10 @@ class AdhanAudioAlarms {
   /// audio that runs for minutes. iOS ignores it (the system alert owns the
   /// haptics there).
   ///
+  /// [fingerprint] is stored with the alarm and handed back by
+  /// [armedFingerprints], so a later process can tell this alarm is already
+  /// armed exactly as planned. Android only.
+  ///
   /// Returns true when the alarm was actually armed natively. A false result
   /// (unreachable channel, missing authorization, unsupported OS) is the
   /// caller's signal to keep its own notification as the audible fallback —
@@ -142,6 +146,7 @@ class AdhanAudioAlarms {
     int volume = 100,
     bool vibrate = false,
     bool duaAfter = true,
+    String? fingerprint,
   }) async {
     try {
       final armed = await _channel.invokeMethod<bool>('schedule', {
@@ -157,6 +162,7 @@ class AdhanAudioAlarms {
         'volume': volume.clamp(0, 100),
         'vibrate': vibrate,
         'duaAfter': duaAfter,
+        'fingerprint': fingerprint,
       });
       return armed ?? false;
     } on MissingPluginException {
@@ -198,6 +204,53 @@ class AdhanAudioAlarms {
       // ignore — see [schedule].
     } catch (e) {
       AppLogger.warning('Adhan alarm cancelAll failed: $e', tag: 'AdhanAudioAlarms');
+    }
+  }
+
+  /// Whether every alarm armed at the last [markAlarmsArmed] is known to
+  /// still be armed — no reboot, force-stop, app update or permission revoke
+  /// since, and recent enough to trust (see `AlarmContinuity.kt`).
+  ///
+  /// Android only. Anything else — iOS, a background isolate, an error —
+  /// answers false, which costs a full re-arm and never a missed adhan.
+  Future<bool> alarmsSurvived() async {
+    if (!Platform.isAndroid) return false;
+    try {
+      return await _channel.invokeMethod<bool>('alarmsSurvived') ?? false;
+    } on MissingPluginException {
+      return false;
+    } catch (e) {
+      AppLogger.warning('Alarm survival check failed: $e', tag: 'AdhanAudioAlarms');
+      return false;
+    }
+  }
+
+  /// Records that the whole window was just armed, for [alarmsSurvived] to
+  /// measure from. Android only.
+  Future<void> markAlarmsArmed() async {
+    if (!Platform.isAndroid) return;
+    try {
+      await _channel.invokeMethod('markAlarmsArmed');
+    } on MissingPluginException {
+      // ignore — see [schedule].
+    } catch (e) {
+      AppLogger.warning('Marking alarms armed failed: $e', tag: 'AdhanAudioAlarms');
+    }
+  }
+
+  /// `id → fingerprint` of the native alarms armed with one (see [schedule]).
+  /// What was armed, not what still is — only meaningful once
+  /// [alarmsSurvived] says so. Empty off Android or on any failure.
+  Future<Map<int, String>> armedFingerprints() async {
+    if (!Platform.isAndroid) return const {};
+    try {
+      final raw = await _channel.invokeMapMethod<int, String>('armedFingerprints');
+      return raw ?? const {};
+    } on MissingPluginException {
+      return const {};
+    } catch (e) {
+      AppLogger.warning('Armed alarm read-back failed: $e', tag: 'AdhanAudioAlarms');
+      return const {};
     }
   }
 

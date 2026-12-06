@@ -63,6 +63,15 @@ object AdhanAlarmScheduler {
     /** Used when an alarm predates [EXTRA_VOLUME] — full alarm volume. */
     const val DEFAULT_VOLUME = 100
 
+    /**
+     * Mirror field holding Dart's fingerprint of the window entry an alarm was
+     * armed for. Never read here — it is only handed back by
+     * [armedFingerprints], so that after a cold start Dart can tell which
+     * alarms are already armed exactly as planned instead of re-arming them
+     * all. Absent for alarms armed without one (the test alarm, older builds).
+     */
+    private const val FIELD_FINGERPRINT = "fp"
+
     /** True when exact alarms are allowed (always pre-API-31; gated after). */
     fun canScheduleExact(context: Context): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true
@@ -84,6 +93,7 @@ object AdhanAlarmScheduler {
         volume: Int = DEFAULT_VOLUME,
         vibrate: Boolean = false,
         dua: Boolean = true,
+        fingerprint: String? = null,
     ) {
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pi = receiverPendingIntent(
@@ -107,8 +117,24 @@ object AdhanAlarmScheduler {
         }
         persist(
             context, id, triggerAtMillis, rawRes, title, body, stopLabel,
-            openLabel, prayerKey, fullScreen, volume, vibrate, dua,
+            openLabel, prayerKey, fullScreen, volume, vibrate, dua, fingerprint,
         )
+    }
+
+    /**
+     * `id → fingerprint` of every mirrored alarm that carries one. The mirror
+     * only says what was armed, not that it still is — a force-stop clears
+     * the alarms and leaves this — so Dart reads it only once
+     * [AlarmContinuity.survived] says nothing has been lost.
+     */
+    fun armedFingerprints(context: Context): Map<Int, String> {
+        val out = mutableMapOf<Int, String>()
+        val all = read(context)
+        for (i in 0 until all.length()) {
+            val o = all.getJSONObject(i)
+            if (o.has(FIELD_FINGERPRINT)) out[o.getInt("id")] = o.getString(FIELD_FINGERPRINT)
+        }
+        return out
     }
 
     fun cancel(context: Context, id: Int) {
@@ -169,6 +195,7 @@ object AdhanAlarmScheduler {
                 o.optInt("volume", DEFAULT_VOLUME),
                 o.optBoolean("vibrate", false),
                 o.optBoolean("dua", true),
+                if (o.has(FIELD_FINGERPRINT)) o.getString(FIELD_FINGERPRINT) else null,
             )
         }
     }
@@ -289,6 +316,7 @@ object AdhanAlarmScheduler {
         volume: Int,
         vibrate: Boolean,
         dua: Boolean,
+        fingerprint: String?,
     ) {
         val out = withoutId(read(context), id)
         out.put(
@@ -305,6 +333,7 @@ object AdhanAlarmScheduler {
                 put("volume", volume)
                 put("vibrate", vibrate)
                 put("dua", dua)
+                if (fingerprint != null) put(FIELD_FINGERPRINT, fingerprint)
             },
         )
         write(context, out)

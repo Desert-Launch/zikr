@@ -217,10 +217,13 @@ Future<void> _bootNotifications() async {
   // Prayer times on the lock screen (Android): load the switch, and re-post
   // the notification a force-stop may have taken down.
   await _bootStep('lock screen prayer', Modular.get<CBPrayerLockScreen>().load);
-  await _bootStep(
-    'reminders reschedule',
-    Modular.get<CBReminders>().rescheduleAll,
-  );
+  // Re-registering every reminder heals a reboot or a force-stop — and is
+  // pure churn when neither happened, which on OEMs that kill the process all
+  // day is most cold starts. Skipped only when the alarms provably survived.
+  await _bootStep('reminders reschedule', () async {
+    if (await Modular.get<AdhanScheduler>().alarmsSurvivedAtStart()) return;
+    await Modular.get<CBReminders>().rescheduleAll();
+  });
   // Fetch the basmalah (Al-Fatiha 1:1) for every reciter once, so the lead-in
   // before ayah 1 of any surah is instant and works offline whichever reciter
   // the user picks. ~1 MB total, skipped entirely once it's on disk. Detached
@@ -278,7 +281,11 @@ class _Root extends StatefulWidget {
 class _RootState extends State<_Root> with WidgetsBindingObserver {
   /// Throttle for resume-triggered reschedules (keeps the advance window fresh
   /// without churning the schedule on every app switch).
-  DateTime? _lastResumeReschedule;
+  ///
+  /// Starts at launch, not null: boot rebuilds the window itself, so the first
+  /// resume after it — closing the permission dialog is enough — used to
+  /// rebuild it again straight away, with a GPS fix on top.
+  DateTime _lastResumeReschedule = DateTime.now();
 
   @override
   void initState() {
@@ -353,8 +360,7 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
     // Rebuild the advance window on resume so it stays fresh between opens —
     // the reliable path on iOS (and a useful backstop on Android). Throttled.
     final now = DateTime.now();
-    final last = _lastResumeReschedule;
-    if (last != null && now.difference(last) < const Duration(hours: 6)) return;
+    if (now.difference(_lastResumeReschedule) < const Duration(hours: 6)) return;
     _lastResumeReschedule = now;
     Modular.get<AdhanScheduler>().reschedule();
   }

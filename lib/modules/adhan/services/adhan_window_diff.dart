@@ -23,9 +23,10 @@ class AdhanWindowDiff {
   /// [trustQueued] is false for the first rebuild of a process: the pending
   /// list is the plugin's own cache, not AlarmManager, and a force-stop clears
   /// the alarms while leaving that cache intact. Only a run that has itself
-  /// armed the window in this process may believe "queued" means "armed", so an
-  /// untrusted run re-arms every planned entry — and still cancels nothing it
-  /// is about to replace.
+  /// armed the window in this process — or one whose alarms are known to have
+  /// survived since the last full re-arm — may believe "queued" means "armed",
+  /// so an untrusted run re-arms every planned entry — and still cancels
+  /// nothing it is about to replace.
   factory AdhanWindowDiff.between({
     required Map<int, String> planned,
     required Map<int, String?> queued,
