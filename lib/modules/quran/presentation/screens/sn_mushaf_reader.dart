@@ -72,7 +72,23 @@ class _SNMushafReaderState extends State<SNMushafReader> with OrientationOverrid
   /// Claimed and given back on the same beats as the orientation override, so
   /// a screen opened on top of the reader (tafsir, settings, the reciter
   /// picker) does not inherit a display that never sleeps.
+  ///
+  /// Also given back after [_awakeIdleLimit] with no sign of a reader — no
+  /// touch, no page change. Without that, a phone put down on an open mushaf
+  /// kept its screen lit until the battery ran out.
   ScreenAwakeHold? _awake;
+
+  /// How long the reader may sit untouched before the display goes back to
+  /// the device's own timeout. Far longer than any page takes to read, so it
+  /// only ever ends a session nobody is reading.
+  static const Duration _awakeIdleLimit = Duration(minutes: 20);
+
+  /// Counts down [_awakeIdleLimit]; restarted by [_noteActivity].
+  Timer? _awakeIdle;
+
+  /// Re-takes the hold when the app comes back to the front — after the phone
+  /// is unlocked, say — in case the idle countdown let it go meanwhile.
+  late final AppLifecycleListener _lifecycle;
 
   /// Whether the reader is the route being looked at. A hold is only worth
   /// taking while it is — see [didPushNext].
@@ -87,13 +103,24 @@ class _SNMushafReaderState extends State<SNMushafReader> with OrientationOverrid
   void _claimAwake() {
     if (!_settings.state.keepScreenOn) return;
     _awake ??= ScreenAwakeHelper.request();
+    _awakeIdle?.cancel();
+    _awakeIdle = Timer(_awakeIdleLimit, _surrenderAwake);
   }
 
   void _surrenderAwake() {
+    _awakeIdle?.cancel();
+    _awakeIdle = null;
     final hold = _awake;
     if (hold == null) return;
     ScreenAwakeHelper.release(hold);
     _awake = null;
+  }
+
+  /// Someone is reading: a touch, a page change (recitation included), or the
+  /// app coming back to the front. Restarts the idle countdown, and re-takes
+  /// the hold if the countdown had already run out.
+  void _noteActivity() {
+    if (_onTop) _claimAwake();
   }
 
   late final CBMushafReader _cubit = Modular.get<CBMushafReader>();
@@ -190,6 +217,7 @@ class _SNMushafReaderState extends State<SNMushafReader> with OrientationOverrid
     );
     _anchorPage = _resolvedStart;
     _scrollController.addListener(_onVerticalScroll);
+    _lifecycle = AppLifecycleListener(onResume: _noteActivity);
     _claimAwake();
     _awakeSub = _settings.stream
         .map((s) => s.keepScreenOn)
@@ -250,6 +278,7 @@ class _SNMushafReaderState extends State<SNMushafReader> with OrientationOverrid
   @override
   void dispose() {
     _awakeSub?.cancel();
+    _lifecycle.dispose();
     _surrenderAwake();
     _pageSettle?.cancel();
     _scrollController.removeListener(_onVerticalScroll);
@@ -682,6 +711,12 @@ class _SNMushafReaderState extends State<SNMushafReader> with OrientationOverrid
                   if (ayah != null) _scrollToPlayingAyah(ayah);
                 },
               ),
+              // Any page change — a swipe, a jump, the recitation moving on —
+              // counts as someone reading, for the keep-awake idle countdown.
+              BlocListener<CBMushafReader, SMushafReader>(
+                listenWhen: (a, b) => a.currentPage != b.currentPage,
+                listener: (_, _) => _noteActivity(),
+              ),
               // Verses picked in the bookmarks sheet / colour picker land here —
               // those widgets can't reach the PageController, so they raise a
               // request on the cubit and this screen performs the jump.
@@ -695,131 +730,141 @@ class _SNMushafReaderState extends State<SNMushafReader> with OrientationOverrid
                 },
               ),
             ],
-            child: Stack(
-              children: [
-                // Themed backdrop behind everything (incl. the status-bar and
-                // bottom insets the SafeArea leaves) so the whole screen — not
-                // just the page surface — recolours with the reading theme.
-                Positioned.fill(
-                  child: BlocSelector<CBMushafReader, SMushafReader, Color>(
-                    selector: (s) => readerBackground(s.theme),
-                    builder: (_, bg) => ColoredBox(color: bg),
+            // Every touch restarts the keep-awake idle countdown. A raw
+            // pointer listener rather than a gesture detector, so it sees each
+            // touch without ever competing with the page's own gestures.
+            child: Listener(
+              behavior: HitTestBehavior.translucent,
+              onPointerDown: (_) => _noteActivity(),
+              child: Stack(
+                children: [
+                  // Themed backdrop behind everything (incl. the status-bar and
+                  // bottom insets the SafeArea leaves) so the whole screen — not
+                  // just the page surface — recolours with the reading theme.
+                  Positioned.fill(
+                    child: BlocSelector<CBMushafReader, SMushafReader, Color>(
+                      selector: (s) => readerBackground(s.theme),
+                      builder: (_, bg) => ColoredBox(color: bg),
+                    ),
                   ),
-                ),
-                // Tapping empty space on the page clears a lit-up verse, or —
-                // when nothing is selected — toggles the reader chrome (top app
-                // bar). Word taps are handled by the page's own gesture
-                // recognizers and never reach this detector.
-                GestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  onTap: _cubit.dismissOrToggleChrome,
-                  // Two-finger pinch drives the SAME text-size value the settings
-                  // slider writes, committed once on release. It reads raw
-                  // pointers rather than competing in the gesture arena, so two
-                  // fingers always zoom — even mid-swipe — while single-finger
-                  // paging, continuous scroll and word taps are untouched.
-                  child:
-                      BlocSelector<
-                        CBReaderSettings,
-                        SReaderSettings,
-                        ({bool enabled, double scale})
-                      >(
-                        bloc: _settings,
-                        selector: (s) =>
-                            (enabled: s.pinchZoom, scale: s.fontScale),
-                        builder: (_, zoom) {
-                          // `bottom: false`, with a small clearance put back by
-                          // hand. The system bottom inset is ~34pt on a
-                          // gesture-bar phone, and handing all of it to the OS
-                          // left a band of empty paper under the running foot
-                          // taller than the foot itself. The two things the foot
-                          // carries — the folio and the rub' label — sit in the
-                          // page's outer CORNERS, while the home indicator is a
-                          // short bar in the middle, so they never collide; the
-                          // clearance is only there to keep them off the very
-                          // edge of the glass. The reclaimed height goes back
-                          // into the page, where the line distribution spends it
-                          // on the gaps between lines.
-                          Widget pages(bool lockScroll) => SafeArea(
-                            bottom: false,
-                            minimum: EdgeInsets.only(bottom: 24.h),
-                            child:
-                                BlocSelector<
-                                  CBMushafReader,
-                                  SMushafReader,
-                                  EReaderScrollMode
-                                >(
-                                  selector: (s) => s.scrollMode,
-                                  builder: (_, mode) =>
-                                      _pagesView(mode, lockScroll: lockScroll),
-                                ),
-                          );
-                          // Switched off: no pointer listener is installed at all,
-                          // so the reader behaves exactly as it did before the
-                          // feature existed rather than merely ignoring callbacks.
-                          if (!zoom.enabled) return pages(false);
-                          return WPinchFontZoom(
-                            scale: zoom.scale,
-                            minScale: CBReaderSettings.minScale,
-                            maxScale: CBReaderSettings.maxScale,
-                            onPreview: _settings.previewFontScale,
-                            onCommit: _settings.commitFontScale,
-                            overlayBuilder: (_, pending) =>
-                                WPinchZoomBadge(scale: pending),
-                            builder: (_, locked) => pages(locked),
-                          );
-                        },
-                      ),
-                ),
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      WReaderTopBar(
-                        onOpenPage: _jumpToPage,
-                        onOpenAyah: _openSearchHit,
-                      ),
-                      // Loose flex: the panel may grow only into what the top
-                      // bar left behind, so a short screen shrinks the results
-                      // list instead of overflowing the column.
-                      Flexible(
-                        child: WReaderSearchPanel(onHitTap: _openSearchHit),
-                      ),
-                    ],
+                  // Tapping empty space on the page clears a lit-up verse, or —
+                  // when nothing is selected — toggles the reader chrome (top app
+                  // bar). Word taps are handled by the page's own gesture
+                  // recognizers and never reach this detector.
+                  GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: _cubit.dismissOrToggleChrome,
+                    // Two-finger pinch drives the SAME text-size value the settings
+                    // slider writes, committed once on release. It reads raw
+                    // pointers rather than competing in the gesture arena, so two
+                    // fingers always zoom — even mid-swipe — while single-finger
+                    // paging, continuous scroll and word taps are untouched.
+                    child:
+                        BlocSelector<
+                          CBReaderSettings,
+                          SReaderSettings,
+                          ({bool enabled, double scale})
+                        >(
+                          bloc: _settings,
+                          selector: (s) =>
+                              (enabled: s.pinchZoom, scale: s.fontScale),
+                          builder: (_, zoom) {
+                            // `bottom: false`, with a small clearance put back by
+                            // hand. The system bottom inset is ~34pt on a
+                            // gesture-bar phone, and handing all of it to the OS
+                            // left a band of empty paper under the running foot
+                            // taller than the foot itself. The two things the foot
+                            // carries — the folio and the rub' label — sit in the
+                            // page's outer CORNERS, while the home indicator is a
+                            // short bar in the middle, so they never collide; the
+                            // clearance is only there to keep them off the very
+                            // edge of the glass. The reclaimed height goes back
+                            // into the page, where the line distribution spends it
+                            // on the gaps between lines.
+                            Widget pages(bool lockScroll) => SafeArea(
+                              bottom: false,
+                              minimum: EdgeInsets.only(bottom: 24.h),
+                              child:
+                                  BlocSelector<
+                                    CBMushafReader,
+                                    SMushafReader,
+                                    EReaderScrollMode
+                                  >(
+                                    selector: (s) => s.scrollMode,
+                                    builder: (_, mode) => _pagesView(
+                                      mode,
+                                      lockScroll: lockScroll,
+                                    ),
+                                  ),
+                            );
+                            // Switched off: no pointer listener is installed at all,
+                            // so the reader behaves exactly as it did before the
+                            // feature existed rather than merely ignoring callbacks.
+                            if (!zoom.enabled) return pages(false);
+                            return WPinchFontZoom(
+                              scale: zoom.scale,
+                              minScale: CBReaderSettings.minScale,
+                              maxScale: CBReaderSettings.maxScale,
+                              onPreview: _settings.previewFontScale,
+                              onCommit: _settings.commitFontScale,
+                              overlayBuilder: (_, pending) =>
+                                  WPinchZoomBadge(scale: pending),
+                              builder: (_, locked) => pages(locked),
+                            );
+                          },
+                        ),
                   ),
-                ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const WAyahActionSheet(),
-                      // The action sheet hosts its own player bar. Show the
-                      // standalone mini player only when there's no selection and
-                      // the chrome is visible — so tapping the screen (which hides
-                      // the chrome + sheet) hides the player with it. Search hides
-                      // it too: the panel now runs to the bottom of the screen and
-                      // the player would sit on the last result.
-                      BlocBuilder<CBMushafReader, SMushafReader>(
-                        buildWhen: (a, b) =>
-                            (a.selectedAyah == null) !=
-                                (b.selectedAyah == null) ||
-                            a.chromeVisible != b.chromeVisible ||
-                            a.searchOpen != b.searchOpen,
-                        builder: (_, s) {
-                          final showMini = s.chromeVisible &&
-                              s.selectedAyah == null &&
-                              !s.searchOpen;
-                          return showMini
-                              ? const WMiniPlayer()
-                              : const SizedBox.shrink();
-                        },
-                      ),
-                    ],
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        WReaderTopBar(
+                          onOpenPage: _jumpToPage,
+                          onOpenAyah: _openSearchHit,
+                        ),
+                        // Loose flex: the panel may grow only into what the top
+                        // bar left behind, so a short screen shrinks the results
+                        // list instead of overflowing the column.
+                        Flexible(
+                          child: WReaderSearchPanel(onHitTap: _openSearchHit),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const WAyahActionSheet(),
+                        // The action sheet hosts its own player bar. Show the
+                        // standalone mini player only when there's no selection and
+                        // the chrome is visible — so tapping the screen (which hides
+                        // the chrome + sheet) hides the player with it. Search hides
+                        // it too: the panel now runs to the bottom of the screen and
+                        // the player would sit on the last result.
+                        BlocBuilder<CBMushafReader, SMushafReader>(
+                          buildWhen: (a, b) =>
+                              (a.selectedAyah == null) !=
+                                  (b.selectedAyah == null) ||
+                              a.chromeVisible != b.chromeVisible ||
+                              a.searchOpen != b.searchOpen,
+                          builder: (_, s) {
+                            final showMini =
+                                s.chromeVisible &&
+                                s.selectedAyah == null &&
+                                !s.searchOpen;
+                            return showMini
+                                ? const WMiniPlayer()
+                                : const SizedBox.shrink();
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -82,7 +82,7 @@
   "quran_settings_scroll_vertical_hint": "المصحف كعمود متصل، تمرير مستمر بين الصفحات",
   "quran_settings_screen": "الشاشة",
   "quran_settings_keep_screen_on": "إبقاء الشاشة مضاءة",
-  "quran_settings_keep_screen_on_hint": "لا تنطفئ الشاشة أثناء فتح المصحف",
+  "quran_settings_keep_screen_on_hint": "لا تنطفئ الشاشة أثناء القراءة، حتى تمرّ 20 دقيقة دون تفاعل",
   "quran_share_title": "مشاركة",
   "quran_share_as": "مشاركة كـ",
   "quran_share_as_image": "صورة",
