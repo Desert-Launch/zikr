@@ -218,6 +218,14 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- Recite: the recite page listens through the Web Speech API, which
+             the WebView serves from the device's speech service (Google's), and
+             it does so as this app. Without seeing that service (Android 11+),
+             recognition fails and the page reports the mic as not allowed,
+             even with RECORD_AUDIO granted. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
+        </intent>
         <!-- Package visibility (Android 11+) for the OEM autostart / protected-app
              managers probed by AdhanAlarmPlugin.oemAutostartIntent(). Without
              these, resolveActivity() returns null on every one of them and the

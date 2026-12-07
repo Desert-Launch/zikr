@@ -75,6 +75,8 @@
 		<string>تحديد موقعك يُستخدم لحساب مواقيت الصلاة وعرض المساجد القريبة. Your location is used to calculate prayer times and show nearby mosques.</string>
 		<key>NSMicrophoneUsageDescription</key>
 		<string>يُستخدم الميكروفون في التسميع للاستماع إلى تلاوتك وتصحيحها. The microphone is used by Recite to listen to your recitation and check it.</string>
+		<key>NSSpeechRecognitionUsageDescription</key>
+		<string>يُستخدم التعرّف على الكلام في التسميع لتحويل تلاوتك إلى نص ومقارنتها بالمصحف. Speech recognition is used by Recite to turn your recitation into text and compare it with the Mushaf.</string>
 		<key>UIBackgroundModes</key>
 		<array>
 			<string>audio</string>

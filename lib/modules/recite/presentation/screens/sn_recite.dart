@@ -18,6 +18,11 @@ import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 /// page's own microphone requests are granted without asking again. Navigation
 /// stays on the recite site — anything off it opens outside the app — so that
 /// grant never reaches another origin.
+///
+/// The page listens through the Web Speech API, not raw capture, so the mic
+/// grant alone isn't enough: Android also needs the `RecognitionService`
+/// `<queries>` entry in the manifest, and iOS `NSSpeechRecognitionUsageDescription`.
+/// Without them the page reports the mic as not allowed.
 class SNRecite extends StatefulWidget {
   const SNRecite({super.key});
 
