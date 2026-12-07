@@ -67,6 +67,14 @@ class EndPoints {
   static const String googlePlacesBase = 'https://places.googleapis.com/v1';
   static const String googlePlacesSearchNearby = '/places:searchNearby';
 
+  // Apple's public App Store lookup (free, no auth): the store's current
+  // version of the app, for the force-update check. Reached via a dedicated
+  // Dio in DSRemoteAppStore, NOT the shared BaseDio, so the app's
+  // Authorization header is never sent to a third party. Only the app id and
+  // a storefront country leave the device.
+  static const String appStoreLookupBase = 'https://itunes.apple.com';
+  static const String appStoreLookup = '/lookup';
+
   // Adhan voice catalog (host as JSON on your CDN). Lets NEW voices ship
   // without an app update. Empty = remote catalog disabled: the app uses the
   // bundled `assets/data/adhans.json` only and skips the network entirely.

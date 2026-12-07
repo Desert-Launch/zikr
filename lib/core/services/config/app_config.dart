@@ -79,12 +79,30 @@ class AppConfig {
   static const String playStoreUrl = 'https://play.google.com/store/apps/details?id=com.zikrmobile.app';
 
   /// The numeric App Store id (App Store Connect › App Information › Apple ID).
-  ///
-  /// TODO: fill in once the app is created on App Store Connect — until then
-  /// the rate button on iOS says the store page isn't available yet.
-  static const String appStoreId = '';
+  /// Also the id the force-update check looks the app up by on iOS.
+  static const String appStoreId = '6828722464';
 
   /// The App Store's write-a-review page, or null while [appStoreId] is unset.
   static String? get appStoreReviewUrl =>
       appStoreId.isEmpty ? null : 'https://apps.apple.com/app/id$appStoreId?action=write-review';
+
+  /// The App Store listing, where the force-update screen sends the user.
+  static const String appStoreUrl = 'https://apps.apple.com/app/id$appStoreId';
+
+  // ── Force update ─────────────────────────────────────────────────────────
+
+  /// Debug builds skip the force-update check, so a dev build whose version
+  /// trails the store isn't locked out. Flip to exercise the real check.
+  static const bool forceUpdateInDebug = false;
+
+  /// Debug builds only: show the force-update screen at launch with sample
+  /// versions, to preview it without a store release. Hot restart after flipping.
+  static const bool forceUpdatePreview = false;
+
+  /// How long an App Store release must have been out before it blocks older
+  /// iOS builds. Apple's lookup API can report a version before the user's
+  /// App Store app offers it, and blocking in that window would leave the user
+  /// with no way out. Play reports an update only once it can be installed,
+  /// so Android needs no grace.
+  static const Duration forceUpdateIosGrace = Duration(hours: 24);
 }

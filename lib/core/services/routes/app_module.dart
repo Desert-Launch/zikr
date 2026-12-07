@@ -32,6 +32,13 @@ import 'package:quran/modules/adhan/presentation/cubits/cb_adhan_settings.dart';
 import 'package:quran/modules/adhan/services/adhan_audio_alarms.dart';
 import 'package:quran/modules/adhan/services/adhan_bootstrap.dart';
 import 'package:quran/modules/adhan/services/adhan_scheduler.dart';
+import 'package:quran/modules/app_update/data/datasources/local/ds_local_app_info.dart';
+import 'package:quran/modules/app_update/data/datasources/remote/ds_play_update.dart';
+import 'package:quran/modules/app_update/data/datasources/remote/ds_remote_app_store.dart';
+import 'package:quran/modules/app_update/data/repos/r_impl_app_update.dart';
+import 'package:quran/modules/app_update/domain/repos/r_app_update.dart';
+import 'package:quran/modules/app_update/domain/usecases/uc_check_app_update.dart';
+import 'package:quran/modules/app_update/presentation/cubits/cb_app_update.dart';
 import 'package:quran/modules/auth/auth_module.dart';
 import 'package:quran/modules/auth/data/datasources/remote/ds_remote_auth.dart';
 import 'package:quran/modules/auth/data/repos/r_impl_auth.dart';
@@ -293,6 +300,21 @@ class AppModule extends Module {
 
     // Automatic store review ask, run once per cold start from main.dart.
     i.addSingleton<ReviewPrompter>(ReviewPrompter.new);
+
+    // Force update — app-wide: checked on cold start and resume from
+    // main.dart, and its gate wraps every route. No routes, so no module.
+    i.addSingleton<DSRemoteAppStore>(DSRemoteAppStore.new);
+    i.addSingleton<DSPlayUpdate>(DSPlayUpdate.new);
+    i.addSingleton<DSLocalAppInfo>(DSLocalAppInfo.new);
+    i.addSingleton<RAppUpdate>(
+      () => RImplAppUpdate(
+        appStore: i.get<DSRemoteAppStore>(),
+        play: i.get<DSPlayUpdate>(),
+        appInfo: i.get<DSLocalAppInfo>(),
+      ),
+    );
+    i.add<UCCheckAppUpdate>(() => UCCheckAppUpdate(i.get<RAppUpdate>()));
+    i.addSingleton<CBAppUpdate>(() => CBAppUpdate(i.get<UCCheckAppUpdate>()));
 
     // Adhan catalog + download (own Dio, falls back to bundled adhans.json).
     i.addSingleton<DSRemoteAdhan>(DSRemoteAdhan.new);

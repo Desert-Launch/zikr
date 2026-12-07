@@ -24,6 +24,8 @@ import 'package:quran/core/services/time/app_timezone.dart';
 import 'package:quran/core/services/routes/app_module.dart';
 import 'package:quran/core/theme/app_themes.dart';
 import 'package:quran/core/utils/helper/orientation_helper.dart';
+import 'package:quran/modules/app_update/presentation/cubits/cb_app_update.dart';
+import 'package:quran/modules/app_update/presentation/widgets/w_force_update_gate.dart';
 import 'package:quran/modules/auth/data/models/m_auth_token.dart';
 import 'package:quran/modules/auth/data/models/m_user.dart';
 import 'package:quran/modules/auth/presentation/cubits/cb_auth.dart';
@@ -300,6 +302,9 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
     // Load theme + auth state in parallel before the first frame paints.
     Modular.get<CBTheme>().load();
     Modular.get<CBAuth>().bootstrap();
+    // Ask the store for a newer build; when one is out, WForceUpdateGate
+    // holds the app until it's installed. Independent of the boot chain below.
+    unawaited(Modular.get<CBAppUpdate>().check());
     // Materialize the media-notification artwork to a file URI (asset:/// URIs
     // aren't loadable by just_audio_background's artwork downloader).
     MediaArtwork.prepare();
@@ -352,6 +357,8 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
+    // A release can land while the app sits in the background. Self-throttled.
+    unawaited(Modular.get<CBAppUpdate>().check());
     // Re-assert the orientation the app wants — portrait, or landscape while
     // the reader or a live broadcast is on screen. The engine can hand the
     // app back without the preference it last set, and a screen disposed
@@ -393,9 +400,12 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
                 localizationsDelegates: LocalizeAndTranslate.delegates,
                 supportedLocales: LocalizeAndTranslate.getLocals(),
                 // Mount the app-wide radio peek tab above every route so it
-                // follows the user while a station plays.
-                builder: (context, child) => Stack(
-                  children: [if (child != null) child, const WRadioPeekTab()],
+                // follows the user while a station plays — and the force-update
+                // gate above everything, the peek tab included.
+                builder: (context, child) => WForceUpdateGate(
+                  child: Stack(
+                    children: [if (child != null) child, const WRadioPeekTab()],
+                  ),
                 ),
               ),
             );
