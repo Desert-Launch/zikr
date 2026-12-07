@@ -31,10 +31,11 @@ class BoxTasbihCounter extends HiveBoxBase<MTasbihCounter> {
   }
 
   /// The record at [key] with its tally guaranteed to be today's — the
-  /// per-phrase counts on the tasbih record, the single count on the salawat
-  /// one. A record last counted on an earlier day — or before the counts were
-  /// dated at all — comes back with the tally wiped, which is what resets both
-  /// counters every morning. Settings on the record are left alone.
+  /// per-phrase counts on the tasbih record, the ring count and day total on
+  /// the salawat one. A record last counted on an earlier day — or before the
+  /// counts were dated at all — comes back with the tally wiped, which is what
+  /// resets both counters on the first read after midnight. Settings on the
+  /// record are left alone.
   MTasbihCounter today([int key = tasbihKey]) {
     final c = current(key);
     final stamp = dayKey(DateTime.now());
@@ -42,6 +43,7 @@ class BoxTasbihCounter extends HiveBoxBase<MTasbihCounter> {
       c
         ..phraseCounts = <String, int>{}
         ..count = 0
+        ..totalToday = 0
         ..countsDay = stamp;
       c.save();
     }

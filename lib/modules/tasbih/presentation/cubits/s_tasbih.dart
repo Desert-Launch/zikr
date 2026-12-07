@@ -6,6 +6,7 @@ class STasbih extends Equatable {
     this.zekrAr = 'سُبْحَانَ اللَّهِ',
     this.target = 33,
     this.count = 0,
+    this.totalToday = 0,
     this.vibrate = true,
     this.hourlyEnabled = true,
     this.hourlyZikrSound = true,
@@ -29,6 +30,10 @@ class STasbih extends Equatable {
   final String zekrAr;
   final int target;
   final int count;
+
+  /// Salawat screen only: every salawat counted today. Unlike [count] the
+  /// reset button leaves it alone — see `MTasbihCounter.totalToday`.
+  final int totalToday;
   final bool vibrate;
   final bool hourlyEnabled;
 
@@ -89,6 +94,7 @@ class STasbih extends Equatable {
     String? zekrAr,
     int? target,
     int? count,
+    int? totalToday,
     bool? vibrate,
     bool? hourlyEnabled,
     bool? hourlyZikrSound,
@@ -112,6 +118,7 @@ class STasbih extends Equatable {
       zekrAr: zekrAr ?? this.zekrAr,
       target: target ?? this.target,
       count: count ?? this.count,
+      totalToday: totalToday ?? this.totalToday,
       vibrate: vibrate ?? this.vibrate,
       hourlyEnabled: hourlyEnabled ?? this.hourlyEnabled,
       hourlyZikrSound: hourlyZikrSound ?? this.hourlyZikrSound,
@@ -139,6 +146,7 @@ class STasbih extends Equatable {
     zekrAr,
     target,
     count,
+    totalToday,
     vibrate,
     hourlyEnabled,
     hourlyZikrSound,

@@ -28,13 +28,14 @@ class MTasbihCounterAdapter extends TypeAdapter<MTasbihCounter> {
       reminderMinute: fields[8] == null ? 30 : (fields[8] as num).toInt(),
       phraseCounts: (fields[9] as Map?)?.cast<String, int>(),
       countsDay: fields[10] as String?,
+      totalToday: (fields[11] as num?)?.toInt(),
     );
   }
 
   @override
   void write(BinaryWriter writer, MTasbihCounter obj) {
     writer
-      ..writeByte(11)
+      ..writeByte(12)
       ..writeByte(0)
       ..write(obj.zekrAr)
       ..writeByte(1)
@@ -56,7 +57,9 @@ class MTasbihCounterAdapter extends TypeAdapter<MTasbihCounter> {
       ..writeByte(9)
       ..write(obj.phraseCounts)
       ..writeByte(10)
-      ..write(obj.countsDay);
+      ..write(obj.countsDay)
+      ..writeByte(11)
+      ..write(obj.totalToday);
   }
 
   @override

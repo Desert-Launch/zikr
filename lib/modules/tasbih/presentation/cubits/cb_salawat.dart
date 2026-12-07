@@ -13,6 +13,7 @@ import 'package:quran/core/services/notifications/notification_window.dart';
 import 'package:quran/core/utils/helper/day_change_watcher.dart';
 import 'package:quran/core/utils/helper/haptics_helper.dart';
 import 'package:quran/modules/tasbih/data/datasources/local/ds_salawat_reminder.dart';
+import 'package:quran/modules/tasbih/data/models/m_tasbih_counter.dart';
 import 'package:quran/modules/tasbih/data/models/m_tasbih_history.dart';
 import 'package:quran/modules/tasbih/data/sources/local/box_tasbih_counter.dart';
 import 'package:quran/modules/tasbih/data/sources/local/box_tasbih_history.dart';
@@ -57,13 +58,14 @@ class CBSalawat extends Cubit<STasbih> {
   StreamSubscription<PlayerState>? _previewSub;
 
   void _hydrate() {
-    final c = _counter.current(BoxTasbihCounter.salawatKey);
+    final c = _today();
     final app = _appSettings.current();
     emit(
       STasbih(
         zekrAr: 'salawat_phrase'.tr(),
         target: c.target,
-        count: _todayCount(),
+        count: c.count,
+        totalToday: _totalOf(c),
         vibrate: c.vibrate,
         reminderEnabled: c.reminderEnabled,
         reminderIntervalHours: c.reminderIntervalHours,
@@ -78,25 +80,34 @@ class CBSalawat extends Cubit<STasbih> {
     );
   }
 
-  /// Today's salawat tally. Read from the box rather than from state so a
-  /// session left open across midnight sees the wipe instead of carrying
-  /// yesterday's count forward.
-  int _todayCount() => _counter.today(BoxTasbihCounter.salawatKey).count;
+  /// Today's salawat record — the ring count and the day's total. Read from
+  /// the box rather than from state so the first read after midnight sees the
+  /// wipe instead of carrying yesterday's numbers forward.
+  MTasbihCounter _today() => _counter.today(BoxTasbihCounter.salawatKey);
 
-  Future<void> _saveCount(int count) async {
-    final c = _counter.today(BoxTasbihCounter.salawatKey)..count = count;
+  /// A record from before the total was split out of the ring count has no
+  /// total yet; until then, that day's ring count *is* the day's total.
+  int _totalOf(MTasbihCounter c) => c.totalToday ?? c.count;
+
+  Future<void> _saveCounts({required int count, required int total}) async {
+    final c = _today()
+      ..count = count
+      ..totalToday = total;
     await c.save();
   }
 
-  /// Brings the on-screen count in line with today's tally — see
+  /// Brings the on-screen numbers in line with today's record — see
   /// [DayChangeWatcher].
   void _syncToday() {
     if (isClosed) return;
-    final count = _todayCount();
-    if (count != state.count) emit(state.copyWith(count: count));
+    final c = _today();
+    final total = _totalOf(c);
+    if (c.count != state.count || total != state.totalToday) {
+      emit(state.copyWith(count: c.count, totalToday: total));
+    }
   }
 
-  /// Settings only — the count is written by [_saveCount], so a settings
+  /// Settings only — the counts are written by [_saveCounts], so a settings
   /// change made after midnight can't write yesterday's count back.
   Future<void> _persist() async {
     final c = _counter.current(BoxTasbihCounter.salawatKey)
@@ -120,15 +131,17 @@ class CBSalawat extends Cubit<STasbih> {
       !(state.pauseOnCall && CallInterruption.instance.isInterrupted);
 
   Future<void> tap() async {
-    final count = _todayCount();
+    final c = _today();
+    final count = c.count;
     final next = count + 1;
-    emit(state.copyWith(count: next));
+    final total = _totalOf(c) + 1;
+    emit(state.copyWith(count: next, totalToday: total));
     if (_feedbackAllowed) {
       HapticsHelper.tick();
     }
     // Written before anything yields, so a tap landing while the completion
     // below is still logging reads this count rather than the one before it.
-    final saved = _saveCount(next);
+    final saved = _saveCounts(count: next, total: total);
     if (count < state.target && next >= state.target) {
       if (_feedbackAllowed) HapticsHelper.complete();
       await _history.log(
@@ -143,9 +156,13 @@ class CBSalawat extends Cubit<STasbih> {
     await saved;
   }
 
+  /// Zeroes the ring only — the day's total keeps counting until midnight.
+  /// The total is written back too, so a pre-split record keeps the total it
+  /// was deriving from the ring count.
   Future<void> reset() async {
-    emit(state.copyWith(count: 0));
-    await _saveCount(0);
+    final total = _totalOf(_today());
+    emit(state.copyWith(count: 0, totalToday: total));
+    await _saveCounts(count: 0, total: total);
   }
 
   /// Enables/disables the reminder and reschedules it from current settings.

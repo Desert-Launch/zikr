@@ -55,7 +55,7 @@ class SNSalawat extends StatelessWidget {
                   children: [
                     WTasbihCounterCard(
                       state: state,
-                      totalToday: state.count,
+                      totalToday: state.totalToday,
                       green: _green,
                       onTap: cubit.tap,
                       onReset: cubit.reset,

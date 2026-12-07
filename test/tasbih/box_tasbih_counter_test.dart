@@ -42,6 +42,29 @@ void main() {
       expect(c.reminderIntervalHours, 2);
     });
 
+    test("wipes yesterday's salawat day total along with the ring", () {
+      box.current(BoxTasbihCounter.salawatKey)
+        ..count = 7
+        ..totalToday = 407
+        ..countsDay = yesterday;
+
+      final c = box.today(BoxTasbihCounter.salawatKey);
+
+      expect(c.count, 0);
+      expect(c.totalToday, 0);
+    });
+
+    test("keeps today's salawat day total when only the ring was reset", () {
+      box.today(BoxTasbihCounter.salawatKey)
+        ..count = 0
+        ..totalToday = 407;
+
+      final c = box.today(BoxTasbihCounter.salawatKey);
+
+      expect(c.count, 0);
+      expect(c.totalToday, 407);
+    });
+
     test('wipes an undated salawat count (records from before the stamp)', () {
       box.current(BoxTasbihCounter.salawatKey).count = 40;
 
@@ -74,6 +97,22 @@ void main() {
 
       expect(box.today(BoxTasbihCounter.salawatKey).count, 0);
       expect(box.today().phraseCounts['سُبْحَانَ اللَّهِ'], 10);
+    });
+  });
+
+  group('MTasbihCounterAdapter', () {
+    test('persists the salawat day total across a box reopen', () async {
+      box.today(BoxTasbihCounter.salawatKey)
+        ..count = 3
+        ..totalToday = 120;
+      await box.current(BoxTasbihCounter.salawatKey).save();
+
+      await box.box.close();
+      await Hive.openBox<MTasbihCounter>(box.boxName);
+
+      final c = box.current(BoxTasbihCounter.salawatKey);
+      expect(c.count, 3);
+      expect(c.totalToday, 120);
     });
   });
 

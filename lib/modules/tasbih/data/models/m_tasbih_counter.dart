@@ -19,6 +19,7 @@ class MTasbihCounter extends HiveObject {
     this.reminderMinute = 30,
     Map<String, int>? phraseCounts,
     this.countsDay,
+    this.totalToday,
   }) : phraseCounts = phraseCounts ?? <String, int>{};
 
   /// The phrase being counted. User can swap between سبحان الله, الحمد لله,
@@ -30,9 +31,9 @@ class MTasbihCounter extends HiveObject {
   @HiveField(1)
   int target;
 
-  /// Today's count on the salawat record, dated by [countsDay]. The general
-  /// tasbih record keeps its tally in [phraseCounts] instead, one entry per
-  /// phrase.
+  /// The salawat ring's count, dated by [countsDay]: the reset button zeroes
+  /// it, and so does the day turning over. The general tasbih record keeps its
+  /// tally in [phraseCounts] instead, one entry per phrase.
   @HiveField(2)
   int count;
 
@@ -81,4 +82,11 @@ class MTasbihCounter extends HiveObject {
   /// from zero each day.
   @HiveField(10)
   String? countsDay;
+
+  /// Every salawat counted today, dated by [countsDay] — unlike [count], the
+  /// reset button leaves it alone; only the day turning over zeroes it. Null
+  /// on records from before it was split out of [count], where that day's
+  /// [count] is still the day's total. Salawat record only.
+  @HiveField(11)
+  int? totalToday;
 }
