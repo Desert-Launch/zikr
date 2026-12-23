@@ -1,3 +1,4 @@
+import 'package:hijri/hijri_calendar.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 
 /// Human-readable date parts, shared by the prayer header and the home-screen
@@ -129,13 +130,33 @@ class DateLabels {
     return '${weekday(date, lang: lang)}$comma ${gregorian(date, lang: lang)}';
   }
 
-  /// `15 ربيع الأول 1448 هـ` / `15 Rabi al-Awwal 1448 AH`.
+  /// `13 رجب 1448 هـ` / `13 Rajab 1448 AH`.
   ///
-  /// Tabular (arithmetic) Islamic calendar, converted through the Julian day
-  /// number. It can sit a day off Umm al-Qura around a month boundary; it is
-  /// used everywhere the app prints a Hijri date so at least it is off
-  /// consistently.
+  /// Umm al-Qura, the calendar Saudi Arabia publishes and Google and iOS
+  /// print, so the app agrees with what users check it against. The
+  /// arithmetic calendar ran a day behind it (12 Rajab on 22 Dec 2026).
   static String hijri(DateTime date, {String? lang}) {
+    final (day, month, year) = _ummAlQura(date) ?? _tabular(date);
+    final isArabic = _isArabic(lang);
+    final monthName = (isArabic ? _arHijriMonths : _enHijriMonths)[month - 1];
+    return isArabic ? '$day $monthName $year هـ' : '$day $monthName $year AH';
+  }
+
+  /// (day, month, year) from the Umm al-Qura table, or null outside it: the
+  /// table covers 1356–1500 AH (March 1937 to November 2077).
+  static (int, int, int)? _ummAlQura(DateTime date) {
+    try {
+      final h = HijriCalendar.fromDate(date);
+      return (h.hDay, h.hMonth, h.hYear);
+    } on ArgumentError {
+      return null;
+    }
+  }
+
+  /// (day, month, year) on the tabular (arithmetic) Islamic calendar, via the
+  /// Julian day number. Only a fallback outside the Umm al-Qura table, where
+  /// it can sit a day off around a month boundary.
+  static (int, int, int) _tabular(DateTime date) {
     final a = (14 - date.month) ~/ 12;
     final y = date.year + 4800 - a;
     final m = date.month + (12 * a) - 3;
@@ -162,9 +183,6 @@ class DateLabels {
     final month = (24 * l) ~/ 709;
     final day = l - ((709 * month) ~/ 24);
     final year = (30 * n) + j - 30;
-
-    final isArabic = _isArabic(lang);
-    final monthName = (isArabic ? _arHijriMonths : _enHijriMonths)[month - 1];
-    return isArabic ? '$day $monthName $year هـ' : '$day $monthName $year AH';
+    return (day, month, year);
   }
 }

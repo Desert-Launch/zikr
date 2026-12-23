@@ -120,7 +120,7 @@ void main() {
       final today = days[1] as Map<String, dynamic>;
       expect(today['date'], '2026-08-29');
       expect(today['gregorian'], 'السبت، 29 أغسطس 2026');
-      expect(today['hijri'], '15 ربيع الأول 1448 هـ');
+      expect(today['hijri'], '16 ربيع الأول 1448 هـ');
 
       final slots = today['slots'] as List;
       expect(slots.length, 6);
@@ -146,7 +146,7 @@ void main() {
       expect(json['rtl'], isFalse);
       final today = (json['days'] as List)[1] as Map<String, dynamic>;
       expect(today['gregorian'], 'Saturday, 29 August 2026');
-      expect(today['hijri'], '15 Rabi al-Awwal 1448 AH');
+      expect(today['hijri'], '16 Rabi al-Awwal 1448 AH');
     });
 
     test('content hash ignores generatedAt but tracks the window', () {

@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quran/core/utils/helper/date_labels.dart';
 
 void main() {
-  // The day on the widget mock: Saturday 29 August 2026 = 15 Rabi al-Awwal 1448.
+  // The day on the widget mock: Saturday 29 August 2026 = 16 Rabi al-Awwal 1448.
   final mockDay = DateTime(2026, 8, 29);
 
   group('DateLabels', () {
@@ -50,18 +50,23 @@ void main() {
     });
 
     test('hijri matches the mock', () {
-      expect(DateLabels.hijri(mockDay, lang: 'ar'), '15 ربيع الأول 1448 هـ');
-      expect(DateLabels.hijri(mockDay, lang: 'en'), '15 Rabi al-Awwal 1448 AH');
+      expect(DateLabels.hijri(mockDay, lang: 'ar'), '16 ربيع الأول 1448 هـ');
+      expect(DateLabels.hijri(mockDay, lang: 'en'), '16 Rabi al-Awwal 1448 AH');
     });
 
-    test('hijri: year and month roll over on the tabular calendar', () {
-      // The tabular calendar starts 1447 on 27 June 2025 — one day after
-      // Umm al-Qura did. That drift is documented on [DateLabels.hijri]; this
-      // pins the arithmetic so it cannot silently move.
-      expect(DateLabels.hijri(DateTime(2025, 6, 26), lang: 'en'), '29 Dhu al-Hijjah 1446 AH');
-      expect(DateLabels.hijri(DateTime(2025, 6, 27), lang: 'en'), '1 Muharram 1447 AH');
-      expect(DateLabels.hijri(DateTime(2026, 2, 17), lang: 'ar'), '29 شعبان 1447 هـ');
-      expect(DateLabels.hijri(DateTime(2026, 2, 18), lang: 'ar'), '1 رمضان 1447 هـ');
+    test('hijri follows Umm al-Qura, not the arithmetic calendar', () {
+      // Regression: the arithmetic calendar said 12 Rajab on this day;
+      // Umm al-Qura (and Google) say 13.
+      expect(DateLabels.hijri(DateTime(2026, 12, 22), lang: 'en'), '13 Rajab 1448 AH');
+      expect(DateLabels.hijri(DateTime(2026, 12, 22), lang: 'ar'), '13 رجب 1448 هـ');
+      // Umm al-Qura began 1447 on 26 June 2025, a day before the arithmetic one.
+      expect(DateLabels.hijri(DateTime(2025, 6, 25), lang: 'en'), '29 Dhu al-Hijjah 1446 AH');
+      expect(DateLabels.hijri(DateTime(2025, 6, 26), lang: 'en'), '1 Muharram 1447 AH');
+    });
+
+    test('hijri falls back to the arithmetic calendar outside the table', () {
+      // The Umm al-Qura table ends in November 2077.
+      expect(DateLabels.hijri(DateTime(2100, 1, 1), lang: 'en'), '19 Shawwal 1523 AH');
     });
   });
 }
