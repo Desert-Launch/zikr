@@ -69,17 +69,21 @@ class _DateRow extends StatelessWidget {
     final style = TextStyle(color: Colors.grey[600], fontSize: 12.sp, fontWeight: FontWeight.w500);
     return Row(
       children: [
+        // Two lines each, so a large system font wraps both dates rather than
+        // eating the Gregorian one with an ellipsis.
         Expanded(
           child: Text(
             // Short English names: the full ones crowd the Hijri date out.
             '${DateLabels.weekday(now, short: true)} · ${DateLabels.gregorian(now, short: true)}',
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: style,
           ),
         ),
         SizedBox(width: 12.w),
-        Text(DateLabels.hijri(now), maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+        Flexible(
+          child: Text(DateLabels.hijri(now), maxLines: 2, overflow: TextOverflow.ellipsis, style: style),
+        ),
       ],
     );
   }
@@ -292,7 +296,9 @@ class WHomePrayerCard extends StatelessWidget {
                           next == null
                               ? 'prayer_title'.tr()
                               : 'home_next_prayer'.tr().replaceFirst('{{name}}', _prayerLabel(next.prayer)),
-                          maxLines: 1,
+                          // Wraps under a large system font instead of
+                          // cutting the prayer's name.
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(color: _ink, fontSize: 24.sp, fontWeight: FontWeight.w800),
                         ),

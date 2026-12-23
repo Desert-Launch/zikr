@@ -126,7 +126,13 @@ class _SNHomeState extends State<SNHome> {
           );
         }
         if (rows.isNotEmpty) rows.add(gap());
-        rows.add(Row(children: children));
+        // Stretched to the tallest tile: with a large system font one title
+        // can wrap where its neighbour doesn't, and the pair should still match.
+        rows.add(
+          IntrinsicHeight(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+          ),
+        );
       }
       return rows;
     }

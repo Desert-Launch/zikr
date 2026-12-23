@@ -220,25 +220,30 @@ class _SNReminderFormState extends State<SNReminderForm> {
                   _preview(context),
                   if (_error != null) ...[SizedBox(height: 14.h), _errorBanner()],
                   SizedBox(height: 22.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: WAppButton(
-                          title: 'common_cancel'.tr(),
-                          variant: AppButtonVariant.outline,
-                          onTap: () => Modular.to.pop(),
+                  // Stretched to the taller button: under a large system font
+                  // "save" wraps where "cancel" doesn't, and the pair should match.
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: WAppButton(
+                            title: 'common_cancel'.tr(),
+                            variant: AppButtonVariant.outline,
+                            onTap: () => Modular.to.pop(),
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 12.w),
-                      Expanded(
-                        child: WAppButton(
-                          title: 'reminders_save'.tr(),
-                          isLoading: _isSubmitting,
-                          backgroundColor: AppColorsLight.primary,
-                          onTap: _save,
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: WAppButton(
+                            title: 'reminders_save'.tr(),
+                            isLoading: _isSubmitting,
+                            backgroundColor: AppColorsLight.primary,
+                            onTap: _save,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),

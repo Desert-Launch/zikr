@@ -64,8 +64,9 @@ class WAdhanPrayerRow extends StatelessWidget {
               await Modular.to.pushNamed(AdhanRoutes.voicePicker(prayerKey));
               await cubit.refreshVoice();
             },
-      child: SizedBox(
-        height: isTab ? 62 : 74.h,
+      // A floor, not a fixed height, so a large system font grows the row.
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: isTab ? 62 : 74.h),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: isTab ? 27.w : 15.w),
           child: Row(
@@ -80,16 +81,21 @@ class WAdhanPrayerRow extends StatelessWidget {
               ),
               SizedBox(width: isTab ? 18.w : 13.w),
               Text(title, style: AppTextStyles.ink16W400),
-              const Spacer(),
-              Text(
-                isSunrise
-                    ? (enabled ? 'adhan_sunrise_alert'.tr() : 'adhan_off'.tr())
-                    : (voice?.isNotEmpty ?? false)
-                    ? voice ?? ''
-                    : 'adhan_voice_none'.tr(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.grey12W400,
+              SizedBox(width: 8.w),
+              // Expanded so a long voice name wraps at the trailing edge
+              // instead of pushing the row past the screen.
+              Expanded(
+                child: Text(
+                  isSunrise
+                      ? (enabled ? 'adhan_sunrise_alert'.tr() : 'adhan_off'.tr())
+                      : (voice?.isNotEmpty ?? false)
+                      ? voice ?? ''
+                      : 'adhan_voice_none'.tr(),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.end,
+                  style: AppTextStyles.grey12W400,
+                ),
               ),
 
               // No chevron on sunrise: the row opens nothing, and an affordance

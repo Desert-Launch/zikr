@@ -58,12 +58,18 @@ class WHomeHeaderBanner extends StatelessWidget {
             height: 42.h,
             child: Row(
               children: [
-                Text(
-                  'home_page_title'.tr(),
-                  style: GoogleFonts.cairo(
-                    color: Colors.white,
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.w500,
+                // The wordmark lives in a fixed 42.h strip above the cards; a
+                // large system font scales it down to the strip instead of
+                // sliding it under the prayer card.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'home_page_title'.tr(),
+                    style: GoogleFonts.cairo(
+                      color: Colors.white,
+                      fontSize: 30.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
                 const Spacer(),

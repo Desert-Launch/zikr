@@ -54,7 +54,9 @@ class WHomeFeatureCard extends StatelessWidget {
         // of the width there. `150.h` stretches to ~228px against that — a
         // narrow tower. A fixed logical height keeps the tile near-square, the
         // same trick the settings rows use to survive the taller design grid.
-        height: context.isTablet ? 176 : 150.h,
+        // A floor rather than a fixed height, so a large system font grows the
+        // tile instead of overflowing it; the grid row evens out the pair.
+        constraints: BoxConstraints(minHeight: context.isTablet ? 176 : 150.h),
         padding: EdgeInsets.all(14.r),
         decoration: BoxDecoration(
           color: Colors.white,
@@ -69,6 +71,7 @@ class WHomeFeatureCard extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,19 +80,24 @@ class WHomeFeatureCard extends StatelessWidget {
                 if (comingSoon) ...[const Spacer(), const _ComingSoonBadge()],
               ],
             ),
-            const Spacer(),
-            Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.ink18W500,
-            ),
-            SizedBox(height: 2.h),
-            Text(
-              subtitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.grey12W400,
+            SizedBox(height: 8.h),
+            // One line each, shrunk to the tile's width when too long: a
+            // wrapped line made one tile taller than its row partner.
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(title, maxLines: 1, style: AppTextStyles.ink18W500),
+                ),
+                SizedBox(height: 2.h),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(subtitle, maxLines: 1, style: AppTextStyles.grey12W400),
+                ),
+              ],
             ),
           ],
         ),

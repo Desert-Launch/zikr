@@ -4,6 +4,7 @@ import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/services/routes/routes_names.dart';
+import 'package:quran/core/widgets/w_fill_scroll_view.dart';
 import 'package:quran/modules/onboarding/presentation/cubits/cb_onboarding.dart';
 import 'package:quran/modules/onboarding/presentation/cubits/s_onboarding.dart';
 import 'package:quran/modules/onboarding/presentation/widgets/w_onboarding_backdrop.dart';
@@ -34,7 +35,7 @@ class _SNPrivacyConsentState extends State<SNPrivacyConsent> {
           children: [
             const WOnboardingBackdrop(),
             SafeArea(
-              child: Padding(
+              child: WFillScrollView(
                 padding: EdgeInsets.symmetric(horizontal: 24.w),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -47,9 +48,17 @@ class _SNPrivacyConsentState extends State<SNPrivacyConsent> {
                     ),
                     SizedBox(height: 24.h),
                     Expanded(
-                      child: BlocSelector<CBOnboarding, SOnboarding, String>(
-                        selector: (s) => s.languageCode,
-                        builder: (_, code) => WPrivacyPolicyCard(languageCode: code),
+                      // The card's floor: it takes whatever height is left, but
+                      // never less than this — with a large system font the page
+                      // scrolls instead of squeezing the policy to a sliver. Its
+                      // tight height is also what WFillScrollView measures, so the
+                      // scrollable inside is never asked for its intrinsic size.
+                      child: SizedBox(
+                        height: 280.h,
+                        child: BlocSelector<CBOnboarding, SOnboarding, String>(
+                          selector: (s) => s.languageCode,
+                          builder: (_, code) => WPrivacyPolicyCard(languageCode: code),
+                        ),
                       ),
                     ),
                     SizedBox(height: 8.h),

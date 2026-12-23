@@ -109,14 +109,14 @@ class _ChannelCard extends StatelessWidget {
                             SizedBox(height: 8.h),
                             Text(
                               channel.titleKey.tr(),
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: AppTextStyles.white18W700,
                             ),
                             SizedBox(height: 3.h),
                             Text(
                               channel.subtitleKey.tr(),
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: AppTextStyles.white12W400.copyWith(color: Colors.white70),
                             ),

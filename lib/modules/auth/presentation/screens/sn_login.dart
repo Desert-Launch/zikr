@@ -75,8 +75,11 @@ class _SNLoginState extends State<SNLogin> {
                   SizedBox(height: 8.h),
                   WAuthButton(label: 'auth_login'.tr(), isLoading: state.isSubmitting, onPressed: _submit),
                   SizedBox(height: 16.h),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  // Wrap, not Row: under a large system font the prompt and its link
+                  // flow onto two lines instead of overflowing the screen.
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
                         'auth_no_account'.tr(),

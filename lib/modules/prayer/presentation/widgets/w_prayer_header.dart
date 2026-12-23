@@ -54,20 +54,24 @@ class WPrayerHeader extends StatelessWidget {
                       icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
                     ),
                     SizedBox(width: 6.w),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'prayer_title'.tr(),
-                          style: AppTextStyles.white22W500.copyWith(height: 1.3),
-                        ),
-                        Text(
-                          'prayer_header_subtitle'.tr(),
-                          style: AppTextStyles.white14W400.copyWith(height: 1.2),
-                        ),
-                      ],
+                    // Expanded, not a trailing Spacer: the titles wrap under a
+                    // large system font instead of pushing the settings button
+                    // off the edge.
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'prayer_title'.tr(),
+                            style: AppTextStyles.white22W500.copyWith(height: 1.3),
+                          ),
+                          Text(
+                            'prayer_header_subtitle'.tr(),
+                            style: AppTextStyles.white14W400.copyWith(height: 1.2),
+                          ),
+                        ],
+                      ),
                     ),
-                    const Spacer(),
                     IconButton(
                       onPressed: () => Modular.to.pushNamed(AdhanRoutes.overview()),
                       visualDensity: VisualDensity.compact,

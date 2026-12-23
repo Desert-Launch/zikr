@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/theme/brand_colors.dart';
+import 'package:quran/core/widgets/w_fill_scroll_view.dart';
 
 class SlideData {
   const SlideData({required this.icon, required this.titleKey, required this.bodyKey, required this.gold});
@@ -21,7 +22,9 @@ class WSlide extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = data.gold ? Color(0xffD4AF37) : Color(0xff0D7E5E);
     final accentDark = data.gold ? const Color(0xFFB8941F) : Color(0xff0A6349);
-    return Padding(
+    // Scrolls inside its page once a large system font makes the copy taller
+    // than the page; otherwise centred exactly as before.
+    return WFillScrollView(
       padding: EdgeInsets.symmetric(horizontal: 32.w),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

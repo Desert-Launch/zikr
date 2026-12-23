@@ -6,6 +6,7 @@ import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/assets/assets.gen.dart';
 import 'package:quran/core/services/routes/routes_names.dart';
 import 'package:quran/core/utils/helper/nav_helper.dart';
+import 'package:quran/core/widgets/w_fill_scroll_view.dart';
 import 'package:quran/core/widgets/w_shared_scaffold.dart';
 import 'package:quran/modules/adhan/presentation/cubits/cb_adhan_ringing.dart';
 import 'package:quran/modules/adhan/presentation/cubits/s_adhan_ringing.dart';
@@ -117,7 +118,7 @@ class _RingingBody extends StatelessWidget {
         ),
       ),
       child: SafeArea(
-        child: Padding(
+        child: WFillScrollView(
           padding: EdgeInsets.symmetric(horizontal: 28.w),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,

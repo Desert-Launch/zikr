@@ -91,10 +91,12 @@ class WGradientAppBar extends StatelessWidget implements PreferredSizeWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            title,
-                            textAlign: centerTitle ? TextAlign.center : TextAlign.start,
-                            style: AppTextStyles.white24W400,
+                          // One line, shrunk to fit when too long: the bar
+                          // has a fixed height, so a second line would clip.
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: centerTitle ? Alignment.center : AlignmentDirectional.centerStart,
+                            child: Text(title, maxLines: 1, style: AppTextStyles.white24W400),
                           ),
                           if (subtitle != null) ...[
                             SizedBox(height: 2.h),

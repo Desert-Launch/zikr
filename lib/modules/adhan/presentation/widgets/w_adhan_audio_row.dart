@@ -64,8 +64,9 @@ class WAdhanAudioRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onSelect,
-      child: SizedBox(
-        height: 72.h,
+      // A floor, not a fixed height, so a long name can wrap at large font sizes.
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: 72.h),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w),
           child: Row(
@@ -75,7 +76,7 @@ class WAdhanAudioRow extends StatelessWidget {
               Expanded(
                 child: Text(
                   adhan.nameFor(LocalizeAndTranslate.getLanguageCode()),
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.cairo(
                     fontSize: 13.sp,

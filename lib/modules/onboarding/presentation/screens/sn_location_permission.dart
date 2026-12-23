@@ -11,6 +11,7 @@ import 'package:quran/core/assets/assets.gen.dart';
 import 'package:quran/core/services/routes/routes_names.dart';
 import 'package:quran/core/theme/app_colors.dart';
 import 'package:quran/core/theme/brand_colors.dart';
+import 'package:quran/core/widgets/w_fill_scroll_view.dart';
 import 'package:quran/modules/onboarding/presentation/cubits/cb_onboarding.dart';
 import 'package:quran/modules/onboarding/presentation/widgets/w_allow_button.dart';
 import 'package:quran/modules/onboarding/presentation/widgets/w_feature_card.dart';
@@ -73,7 +74,7 @@ class SNLocationPermission extends StatelessWidget {
           children: [
             const WOnboardingBackdrop(),
             SafeArea(
-              child: Padding(
+              child: WFillScrollView(
                 padding: EdgeInsets.symmetric(horizontal: 24.w),
                 child: Column(
                   children: [

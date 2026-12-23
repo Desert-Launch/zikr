@@ -17,7 +17,15 @@ class WStarNumber extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           Icon(Icons.star_rounded, color: green.withValues(alpha: 0.18), size: 42.r),
-          Text('$number', style: AppTextStyles.ink12W700.copyWith(color: green, height: 1.2)),
+          // Shrinks to the star's inner area under a large system font rather
+          // than spilling past its points.
+          Padding(
+            padding: EdgeInsets.all(8.r),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text('$number', style: AppTextStyles.ink12W700.copyWith(color: green, height: 1.2)),
+            ),
+          ),
         ],
       ),
     );

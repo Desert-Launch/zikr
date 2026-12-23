@@ -49,7 +49,8 @@ class WTajweedLegendSheet extends StatelessWidget {
     final labelColour = dark ? Colors.white70 : const Color(0xFF2A2A2A);
 
     return SafeArea(
-      child: Padding(
+      // Seven rows outgrow the sheet's height cap at large system font sizes.
+      child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 20.h),
         child: Directionality(
           textDirection: context.isRTL ? TextDirection.rtl : TextDirection.ltr,

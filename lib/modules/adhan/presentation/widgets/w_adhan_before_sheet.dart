@@ -77,7 +77,9 @@ class _WAdhanBeforeSheetState extends State<WAdhanBeforeSheet> {
       child: Directionality(
         textDirection: context.isRTL ? TextDirection.rtl : TextDirection.ltr,
         child: SafeArea(
-          child: Padding(
+          // Scrolls once a large system font makes the presets and the custom
+          // field taller than the screen.
+          child: SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 16.h),
             child: BlocBuilder<CBAdhanSettings, SAdhanSettings>(
               builder: (context, state) {

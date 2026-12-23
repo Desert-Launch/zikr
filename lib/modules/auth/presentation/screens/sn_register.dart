@@ -101,8 +101,11 @@ class _SNRegisterState extends State<SNRegister> {
                     onPressed: _submit,
                   ),
                   SizedBox(height: 12.h),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  // Wrap, not Row: under a large system font the prompt and its link
+                  // flow onto two lines instead of overflowing the screen.
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
                         'auth_have_account'.tr(),

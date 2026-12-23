@@ -4,6 +4,7 @@ import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:quran/core/services/routes/routes_names.dart';
+import 'package:quran/core/widgets/w_fill_scroll_view.dart';
 import 'package:quran/modules/onboarding/presentation/cubits/cb_onboarding.dart';
 import 'package:quran/modules/onboarding/presentation/cubits/s_onboarding.dart';
 import 'package:quran/modules/onboarding/presentation/widgets/w_lang_tile.dart';
@@ -40,7 +41,7 @@ class _SNLanguageSelectionState extends State<SNLanguageSelection> {
             SafeArea(
               child: BlocBuilder<CBOnboarding, SOnboarding>(
                 builder: (context, state) {
-                  return Padding(
+                  return WFillScrollView(
                     padding: EdgeInsets.symmetric(horizontal: 24.w),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -82,7 +84,9 @@ class _SNAzkarHomeState extends State<SNAzkarHome> {
                     crossAxisCount: context.isTablet ? 3 : 2,
                     mainAxisSpacing: 10.h,
                     crossAxisSpacing: 10.w,
-                    childAspectRatio: 1.23,
+                    // Cells get taller as the system font grows, so a title
+                    // and count still fit under the emoji.
+                    childAspectRatio: 1.23 / math.max(1.0, MediaQuery.textScalerOf(context).scale(12) / 12),
                   ),
                   delegate: SliverChildListDelegate([
                     ...data.catalog.map(

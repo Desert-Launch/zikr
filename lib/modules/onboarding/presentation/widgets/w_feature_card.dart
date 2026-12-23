@@ -23,7 +23,9 @@ class WFeatureCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 82.h,
+      // A floor, not a fixed height: with a large system font the title and
+      // body wrap, and the card has to grow with them.
+      constraints: BoxConstraints(minHeight: 82.h),
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
       decoration: BoxDecoration(
@@ -64,8 +66,6 @@ class WFeatureCard extends StatelessWidget {
               children: [
                 Text(
                   data.titleKey.tr(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
@@ -74,8 +74,6 @@ class WFeatureCard extends StatelessWidget {
                 SizedBox(height: 2.h),
                 Text(
                   data.bodyKey.tr(),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 12.sp, color: context.brand.muted),
                 ),
               ],

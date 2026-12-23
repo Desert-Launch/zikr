@@ -64,28 +64,33 @@ class WTasbihCounterCard extends StatelessWidget {
                 border: Border.all(color: green, width: 6),
                 boxShadow: [BoxShadow(color: green.withValues(alpha: 0.1), blurRadius: 30, spreadRadius: 10)],
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text('${state.count}', style: AppTextStyles.ink24W500.copyWith(fontSize: large ? 42.sp : 35.sp)),
+              // The ring is a fixed size, so its contents shrink as one block to
+              // fit inside it — a long count or a large system font scales the
+              // count, target and bar together instead of spilling past the rim.
+              child: Padding(
+                padding: EdgeInsets.all(14.r),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    children: [
+                      Text('${state.count}', style: AppTextStyles.ink24W500.copyWith(fontSize: large ? 42.sp : 35.sp)),
+                      Text(
+                        '${'tasbih_of'.tr()} ${state.target}',
+                        style: AppTextStyles.grey12W400.copyWith(fontSize: 10.sp),
+                      ),
+                      SizedBox(height: 4.h),
+                      SizedBox(
+                        width: 60.w,
+                        child: LinearProgressIndicator(
+                          value: state.progress,
+                          minHeight: 6.h,
+                          color: green,
+                          backgroundColor: const Color(0xFFE8E7E2),
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    '${'tasbih_of'.tr()} ${state.target}',
-                    style: AppTextStyles.grey12W400.copyWith(fontSize: 10.sp),
-                  ),
-                  SizedBox(height: 4.h),
-                  SizedBox(
-                    width: 60.w,
-                    child: LinearProgressIndicator(
-                      value: state.progress,
-                      minHeight: 6.h,
-                      color: green,
-                      backgroundColor: const Color(0xFFE8E7E2),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
             SizedBox(height: 28.h),
@@ -94,31 +99,37 @@ class WTasbihCounterCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18.0),
 
+              // spaceBetween, not a Spacer: the reset pill is Flexible so a large
+              // system font wraps its label instead of overflowing the row, and a
+              // Spacer would claim half the free space it needs.
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  InkWell(
-                    onTap: () => _confirmReset(context),
-                    child: Container(
-                      width: 120.w,
-                      height: 32.h,
-                      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
-                      decoration: BoxDecoration(
-                        color: Color(0xFFF8F7F4),
-                        border: Border.all(color: green.withValues(alpha: 0.2)),
-                        borderRadius: BorderRadius.circular(20.r),
-                        boxShadow: [BoxShadow(color: green.withValues(alpha: 0.2), blurRadius: 5, spreadRadius: 1)],
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.restart_alt_rounded, size: 16, color: Colors.black),
-                          SizedBox(width: 4.w),
-                          Text('tasbih_reset_counter'.tr(), style: AppTextStyles.ink12W500),
-                        ],
+                  Flexible(
+                    child: InkWell(
+                      onTap: () => _confirmReset(context),
+                      child: Container(
+                        constraints: BoxConstraints(minWidth: 120.w, minHeight: 32.h),
+                        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+                        decoration: BoxDecoration(
+                          color: Color(0xFFF8F7F4),
+                          border: Border.all(color: green.withValues(alpha: 0.2)),
+                          borderRadius: BorderRadius.circular(20.r),
+                          boxShadow: [BoxShadow(color: green.withValues(alpha: 0.2), blurRadius: 5, spreadRadius: 1)],
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.restart_alt_rounded, size: 16, color: Colors.black),
+                            SizedBox(width: 4.w),
+                            Flexible(child: Text('tasbih_reset_counter'.tr(), style: AppTextStyles.ink12W500)),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                  const Spacer(),
+                  SizedBox(width: 12.w),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [

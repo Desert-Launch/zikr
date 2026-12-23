@@ -31,14 +31,19 @@ class WAzkarHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A floor, not a fixed height: a large system font wraps the title and
+    // grows the stat cards, and the header grows with them.
     return Container(
-      height: context.isTablet ? 140.h : 205.h,
+      constraints: BoxConstraints(minHeight: context.isTablet ? 140.h : 205.h),
       padding: EdgeInsets.fromLTRB(0.w, 8.h, 0.w, 0.h),
       decoration: BoxDecoration(
         color: green,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(28.r)),
       ),
       child: Stack(
+        // Passthrough hands the minimum height on to the column below, so the
+        // stat row still sits at the bottom when the content is short.
+        fit: StackFit.passthrough,
         children: [
           Positioned(
             right: -44.w,
@@ -58,6 +63,7 @@ class WAzkarHeader extends StatelessWidget {
           SafeArea(
             bottom: false,
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -102,7 +108,7 @@ class WAzkarHeader extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Spacer(),
+                SizedBox(height: 8.h),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                   child: Row(

@@ -142,12 +142,18 @@ class _NumberBadge extends StatelessWidget {
         color: brand.primary.withValues(alpha: 0.1),
         shape: BoxShape.circle,
       ),
-      child: Text(
-        '$number',
-        style: TextStyle(
-          fontSize: 12.sp,
-          fontWeight: FontWeight.w700,
-          color: brand.primary,
+      padding: EdgeInsets.all(5.r),
+      // Shrinks to the circle under a large system font rather than spilling
+      // past it.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          '$number',
+          style: TextStyle(
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w700,
+            color: brand.primary,
+          ),
         ),
       ),
     );

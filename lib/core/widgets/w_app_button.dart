@@ -86,6 +86,8 @@ class _WAppButtonState extends State<WAppButton> {
     final isDisabled = widget.isDisabled || _isLoading;
     final brand = context.brand;
     final borderRadius = BorderRadius.circular(widget.radius ?? 12.rCapped(14));
+    // A floor, not a fixed height: with a large system font the label wraps
+    // and the button has to grow with it rather than clip it.
     final height = widget.height ?? 48.h;
     final width = widget.isExpanded ? (widget.width ?? double.infinity) : widget.width;
     final disabledFill = brand.border.withValues(alpha: 0.5);
@@ -98,7 +100,7 @@ class _WAppButtonState extends State<WAppButton> {
       final primaryFill = widget.backgroundColor ?? widget.color;
       return Container(
         width: width,
-        height: height,
+        constraints: BoxConstraints(minHeight: height),
         decoration: BoxDecoration(
           gradient: isDisabled || primaryFill != null
               ? null
@@ -120,18 +122,24 @@ class _WAppButtonState extends State<WAppButton> {
             borderRadius: borderRadius,
             splashColor: Colors.white24,
             highlightColor: Colors.white10,
+            // heightFactor keeps the button at its content height (floored by
+            // minHeight) instead of stretching to fill a taller parent.
             child: Center(
-              child: WAppButtonContent(
-                title: widget.title,
-                isLoading: _isLoading,
-                textColor: textColor,
-                style: widget.style,
-                fontSize: widget.fontSize,
-                customChild: widget.customChild,
-                icon: widget.icon,
-                leading: widget.leading,
-                trailing: widget.trailing,
-                textDirection: widget.textDirection,
+              heightFactor: 1,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
+                child: WAppButtonContent(
+                  title: widget.title,
+                  isLoading: _isLoading,
+                  textColor: textColor,
+                  style: widget.style,
+                  fontSize: widget.fontSize,
+                  customChild: widget.customChild,
+                  icon: widget.icon,
+                  leading: widget.leading,
+                  trailing: widget.trailing,
+                  textDirection: widget.textDirection,
+                ),
               ),
             ),
           ),
@@ -144,7 +152,7 @@ class _WAppButtonState extends State<WAppButton> {
       final dangerColor = brand.error;
       return Container(
         width: width,
-        height: height,
+        constraints: BoxConstraints(minHeight: height),
         decoration: BoxDecoration(
           color: isDisabled ? disabledFill : dangerColor,
           borderRadius: borderRadius,
@@ -159,18 +167,24 @@ class _WAppButtonState extends State<WAppButton> {
             borderRadius: borderRadius,
             splashColor: Colors.white24,
             highlightColor: Colors.white10,
+            // heightFactor keeps the button at its content height (floored by
+            // minHeight) instead of stretching to fill a taller parent.
             child: Center(
-              child: WAppButtonContent(
-                title: widget.title,
-                isLoading: _isLoading,
-                textColor: Colors.white,
-                style: widget.style,
-                fontSize: widget.fontSize,
-                customChild: widget.customChild,
-                icon: widget.icon,
-                leading: widget.leading,
-                trailing: widget.trailing,
-                textDirection: widget.textDirection,
+              heightFactor: 1,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
+                child: WAppButtonContent(
+                  title: widget.title,
+                  isLoading: _isLoading,
+                  textColor: Colors.white,
+                  style: widget.style,
+                  fontSize: widget.fontSize,
+                  customChild: widget.customChild,
+                  icon: widget.icon,
+                  leading: widget.leading,
+                  trailing: widget.trailing,
+                  textDirection: widget.textDirection,
+                ),
               ),
             ),
           ),
@@ -183,9 +197,9 @@ class _WAppButtonState extends State<WAppButton> {
     return AnimatedOpacity(
       duration: const Duration(milliseconds: 150),
       opacity: isDisabled ? 0.7 : 1,
-      child: SizedBox(
+      child: Container(
         width: width,
-        height: height,
+        constraints: BoxConstraints(minHeight: height),
         child: ElevatedButton(
           onPressed: isDisabled ? null : _onTap,
           style: ButtonStyle(
