@@ -52,8 +52,9 @@ class AppConfig {
 
   /// Where the badge sends whoever receives the share, and the link the
   /// Settings › Share the app message carries. It goes out on every shared
-  /// verse, so it is the app's website rather than one store.
-  static const String shareAppUrl = websiteUrl;
+  /// verse on both platforms, so it is the website's download page rather than
+  /// one store.
+  static const String shareAppUrl = 'https://zikrapp.app/get-zikr';
 
   // ── Settings › Contact us ────────────────────────────────────────────────
 
