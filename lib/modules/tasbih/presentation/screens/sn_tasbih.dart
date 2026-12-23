@@ -64,7 +64,7 @@ class SNTasbih extends StatelessWidget {
                     SizedBox(height: 12.h),
                     WTasbihCounterCard(
                       state: state,
-                      totalToday: state.count,
+                      totalToday: state.totalToday,
                       green: _green,
                       onTap: cubit.tap,
                       onReset: cubit.reset,

@@ -31,8 +31,10 @@ class STasbih extends Equatable {
   final int target;
   final int count;
 
-  /// Salawat screen only: every salawat counted today. Unlike [count] the
-  /// reset button leaves it alone — see `MTasbihCounter.totalToday`.
+  /// Every bead counted today — for the active phrase on the tasbih screen,
+  /// for salawat on its own. Unlike [count] the reset button leaves it alone;
+  /// only the day turning over zeroes it. See `MTasbihCounter.phraseTotals`
+  /// and `MTasbihCounter.totalToday`.
   final int totalToday;
   final bool vibrate;
   final bool hourlyEnabled;

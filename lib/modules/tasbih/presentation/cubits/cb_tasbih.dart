@@ -48,6 +48,7 @@ class CBTasbih extends Cubit<STasbih> {
       zekrAr: c.zekrAr,
       target: c.target,
       count: _todayCount(zekrAr: c.zekrAr, target: c.target),
+      totalToday: _todayTotal(zekrAr: c.zekrAr),
       vibrate: c.vibrate,
       hourlyEnabled: c.hourlyEnabled,
       hourlyZikrSound: app.hourlyZikrSound,
@@ -65,14 +66,17 @@ class CBTasbih extends Cubit<STasbih> {
     if (!isClosed) emit(state.copyWith(hourlyZikrCount: count));
   }
 
-  /// Brings the on-screen count in line with today's tally. Taps already read
-  /// the box, so this is only about the number shown: without it, a screen
-  /// left open overnight (or an app resumed next morning) keeps showing
-  /// yesterday's count until the first tap.
+  /// Brings the on-screen numbers in line with today's tally. Taps already
+  /// read the box, so this is only about the numbers shown: without it, a
+  /// screen left open overnight (or an app resumed next morning) keeps showing
+  /// yesterday's numbers until the first tap.
   void _syncToday() {
     if (isClosed) return;
     final count = _todayCount();
-    if (count != state.count) emit(state.copyWith(count: count));
+    final total = _todayTotal();
+    if (count != state.count || total != state.totalToday) {
+      emit(state.copyWith(count: count, totalToday: total));
+    }
   }
 
   Future<void> _persist() async {
@@ -94,9 +98,20 @@ class CBTasbih extends Cubit<STasbih> {
     return min(stored, target ?? state.target);
   }
 
-  Future<void> _saveCount(int count) async {
+  /// Every bead counted today for [zekrAr] (the active phrase by default),
+  /// across resets and uncapped. A phrase counted before the totals were split
+  /// out of the ring count has no total yet; until then, its ring count *is*
+  /// its total.
+  int _todayTotal({String? zekrAr}) {
+    final c = _counter.today();
+    final phrase = zekrAr ?? state.zekrAr;
+    return c.phraseTotals[phrase] ?? c.phraseCounts[phrase] ?? 0;
+  }
+
+  Future<void> _saveCounts({required int count, required int total}) async {
     final c = _counter.today();
     c.phraseCounts[state.zekrAr] = count;
+    c.phraseTotals[state.zekrAr] = total;
     await c.save();
   }
 
@@ -106,13 +121,14 @@ class CBTasbih extends Cubit<STasbih> {
     final count = _todayCount();
     if (count >= state.target) return;
     final next = count + 1;
-    emit(state.copyWith(count: next));
+    final total = _todayTotal() + 1;
+    emit(state.copyWith(count: next, totalToday: total));
     if (state.vibrate) {
       HapticsHelper.tick();
     }
     // Written before anything yields, so a tap landing while the completion
     // below is still logging reads this count rather than the one before it.
-    final saved = _saveCount(next);
+    final saved = _saveCounts(count: next, total: total);
     // When we hit the target this tap, log the session and pulse harder.
     if (next >= state.target) {
       if (state.vibrate) HapticsHelper.complete();
@@ -126,15 +142,23 @@ class CBTasbih extends Cubit<STasbih> {
     await saved;
   }
 
+  /// Zeroes the active phrase's ring only — its day total, and every other
+  /// phrase, are left as they are. The total is written back too, so a phrase
+  /// counted before the split keeps the total it was deriving from the ring.
   Future<void> reset() async {
-    emit(state.copyWith(count: 0));
-    await _saveCount(0);
+    final total = _todayTotal();
+    emit(state.copyWith(count: 0, totalToday: total));
+    await _saveCounts(count: 0, total: total);
   }
 
-  /// Switches the phrase and resumes its own count for today — each phrase
+  /// Switches the phrase and resumes its own ring and day total — each phrase
   /// keeps a separate tally, so flipping between them never loses progress.
   Future<void> setZekr(String zekrAr) async {
-    emit(state.copyWith(zekrAr: zekrAr, count: _todayCount(zekrAr: zekrAr)));
+    emit(state.copyWith(
+      zekrAr: zekrAr,
+      count: _todayCount(zekrAr: zekrAr),
+      totalToday: _todayTotal(zekrAr: zekrAr),
+    ));
     await _persist();
   }
 

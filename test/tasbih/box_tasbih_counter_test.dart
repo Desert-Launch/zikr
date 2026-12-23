@@ -81,12 +81,20 @@ void main() {
       box.current()
         ..zekrAr = 'الْحَمْدُ لِلَّهِ'
         ..phraseCounts = {'الْحَمْدُ لِلَّهِ': 20}
+        ..phraseTotals = {'الْحَمْدُ لِلَّهِ': 120}
         ..countsDay = yesterday;
 
       final c = box.today();
 
       expect(c.phraseCounts, isEmpty);
+      expect(c.phraseTotals, isEmpty);
       expect(c.zekrAr, 'الْحَمْدُ لِلَّهِ');
+    });
+
+    test("keeps today's tasbih phrase totals", () {
+      box.today().phraseTotals['الْحَمْدُ لِلَّهِ'] = 120;
+
+      expect(box.today().phraseTotals['الْحَمْدُ لِلَّهِ'], 120);
     });
 
     test('the two records reset independently', () {
@@ -113,6 +121,20 @@ void main() {
       final c = box.current(BoxTasbihCounter.salawatKey);
       expect(c.count, 3);
       expect(c.totalToday, 120);
+    });
+
+    test('persists the tasbih phrase totals across a box reopen', () async {
+      box.today()
+        ..phraseCounts = {'الْحَمْدُ لِلَّهِ': 3}
+        ..phraseTotals = {'الْحَمْدُ لِلَّهِ': 36};
+      await box.current().save();
+
+      await box.box.close();
+      await Hive.openBox<MTasbihCounter>(box.boxName);
+
+      final c = box.current();
+      expect(c.phraseCounts['الْحَمْدُ لِلَّهِ'], 3);
+      expect(c.phraseTotals['الْحَمْدُ لِلَّهِ'], 36);
     });
   });
 

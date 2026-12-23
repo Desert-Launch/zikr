@@ -20,7 +20,9 @@ class MTasbihCounter extends HiveObject {
     Map<String, int>? phraseCounts,
     this.countsDay,
     this.totalToday,
-  }) : phraseCounts = phraseCounts ?? <String, int>{};
+    Map<String, int>? phraseTotals,
+  }) : phraseCounts = phraseCounts ?? <String, int>{},
+       phraseTotals = phraseTotals ?? <String, int>{};
 
   /// The phrase being counted. User can swap between سبحان الله, الحمد لله,
   /// الله أكبر, etc. — see SNTasbih for the list.
@@ -70,16 +72,18 @@ class MTasbihCounter extends HiveObject {
   @HiveField(8)
   int reminderMinute;
 
-  /// Today's tally for each phrase, keyed by the phrase text, so switching
+  /// Each phrase's ring count, keyed by the phrase text, so switching
   /// between سبحان الله / الحمد لله / … resumes that phrase instead of
-  /// starting over. Only meaningful on the general tasbih record.
+  /// starting over. The reset button zeroes the active phrase's entry, and the
+  /// day turning over clears them all. Only meaningful on the general tasbih
+  /// record.
   @HiveField(9)
   Map<String, int> phraseCounts;
 
-  /// `yyyyMMdd` the tally ([phraseCounts] on the tasbih record, [count] on the
-  /// salawat one) was counted on. [BoxTasbihCounter.today] wipes the tally once
-  /// this falls behind the calendar, which is what makes both counters start
-  /// from zero each day.
+  /// `yyyyMMdd` the tally ([phraseCounts] and [phraseTotals] on the tasbih
+  /// record, [count] and [totalToday] on the salawat one) was counted on.
+  /// [BoxTasbihCounter.today] wipes the tally once this falls behind the
+  /// calendar, which is what makes both counters start from zero each day.
   @HiveField(10)
   String? countsDay;
 
@@ -89,4 +93,11 @@ class MTasbihCounter extends HiveObject {
   /// [count] is still the day's total. Salawat record only.
   @HiveField(11)
   int? totalToday;
+
+  /// [totalToday] for each phrase of the general tasbih record, keyed like
+  /// [phraseCounts]: every bead counted today, which the reset button leaves
+  /// alone. A phrase with no entry yet but a [phraseCounts] one was counted
+  /// before the split, and that ring count is still its total.
+  @HiveField(12)
+  Map<String, int> phraseTotals;
 }
